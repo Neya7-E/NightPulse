@@ -44,6 +44,17 @@ const pageSections = {
     ]
 
 };
+const pageEyebrows = {
+    dashboard: "CENTRE DE CONTRÔLE",
+    city: "JUMEAU NUMÉRIQUE",
+    network: "RÉSEAU",
+    simulator: "SIMULATEUR",
+    analytics: "ANALYSE",
+    guardian: "SÉCURITÉ",
+    history: "MACHINE TEMPORELLE",
+    settings: "PARAMÈTRES"
+};
+
 const pageInfo = {
 
     dashboard: {
@@ -139,7 +150,7 @@ document.querySelector(".header-text p:last-child")
 
 document.querySelector(".eyebrow")
     .textContent = "CIVORA / " +
-        page.toUpperCase();
+        (pageEyebrows[page] || page.toUpperCase());
 
 // Retour au temps réel hors historique
 

@@ -1658,6 +1658,11 @@ pulseNodes.forEach(node => {
 
 });
     renderer.render(scene, camera);
+
+    if (window.civoraCityReady) {
+        window.civoraCityReady();
+        window.civoraCityReady = null;
+    }
 }
 
 animate();

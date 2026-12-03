@@ -1,8 +1,12 @@
 // Paramètres de NightPulse
 
+const isPhone = window.matchMedia(
+    "(max-width: 768px), (pointer: coarse)"
+).matches;
+
 const defaultSettings = {
-    quality: "medium",
-    fps: true
+    quality: isPhone ? "low" : "medium",
+    fps: false
 };
 
 let savedSettings = {};
