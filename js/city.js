@@ -282,13 +282,13 @@ createBuilding(x, z, width, height, depth, color);
     }
 }
 
-// Tour centrale PulseCore
+// Tour centrale CivCore
 
 const coreTower = createBuilding(
     0, 0, 3.6, 16, 3.6, 0x263b32
 );
 
-coreTower.name = "PulseCore";
+coreTower.name = "CivCore";
 // Antenne de communication
 
 const antennaGeometry = new THREE.CylinderGeometry(
@@ -1555,7 +1555,7 @@ vehicles.forEach(vehicle => {
 
 
 
-    // Animation de PulseCore
+    // Animation de CivCore
 
     coreRing.position.y =
         7.5 + Math.sin(performance.now() * 0.002) * 0.4;
