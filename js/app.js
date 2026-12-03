@@ -210,3 +210,10 @@ navigationButtons.forEach((button) =>
 document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") setMenu(false);
 });
+
+// Application installable (PWA) : service worker « réseau d'abord »
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+    });
+}

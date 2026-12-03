@@ -130,7 +130,8 @@ export function analyzeCity() {
                         "warning");
                 }
 
-                if (data.humidity >= 90) {
+                // Une humidité réelle élevée est de la météo, pas un incident
+                if (data.humidity >= 90 && !device.live) {
                     addAlert(device,
                         "Humidité très élevée",
                         "warning");

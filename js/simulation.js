@@ -1,5 +1,14 @@
 import { devices } from './devices.js';
 import { scenarioState } from './scenarios.js';
+import { liveWeather } from './livedata.js';
+import { settings } from './settings.js';
+
+// Petit écart propre à chaque capteur (micro-climats)
+function sensorOffset(id, spread) {
+    let h = 0;
+    for (const c of id) h = (h * 31 + c.charCodeAt(0)) % 997;
+    return ((h / 997) - 0.5) * 2 * spread;
+}
 
 const simulationStart = Date.now();
 
@@ -123,6 +132,19 @@ export function updateDevices() {
         switch (device.type) {
 
             case "environment": {
+
+                if (scenario === "normal" && settings.liveData && liveWeather.ok) {
+                    const round1 = v => Math.round(v * 10) / 10;
+                    data.temperature = round1(liveWeather.temperature + sensorOffset(device.id, 0.8));
+                    data.humidity = Math.round(clamp(liveWeather.humidity + sensorOffset(device.id + "h", 3), 0, 100));
+                    if (liveWeather.airQuality !== null) {
+                        data.airQuality = Math.round(clamp(liveWeather.airQuality + sensorOffset(device.id + "a", 3), 0, 100));
+                    }
+                    device.live = true;
+                    break;
+                }
+
+                device.live = false;
 
                 const temperatureTarget =
                     base.temperature +

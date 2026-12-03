@@ -6,7 +6,11 @@ const isPhone = window.matchMedia(
 
 const defaultSettings = {
     quality: isPhone ? "low" : "medium",
-    fps: false
+    fps: false,
+    alertToasts: true,
+    alertSound: false,
+    liveData: true,
+    liveCity: { name: "Paris, France", lat: 48.857, lon: 2.352 }
 };
 
 let savedSettings = {};
@@ -53,7 +57,7 @@ function updateQualityButtons() {
 
 // Enregistrement des préférences
 
-function saveSettings() {
+export function saveSettings() {
 
     localStorage.setItem(
         "nightpulse-settings",
@@ -100,6 +104,23 @@ fps.addEventListener("change", () => {
 
 });
 
+// Alertes et données réelles
+
+const toggles = {
+    alertToasts: document.getElementById("setting-alert-toasts"),
+    alertSound: document.getElementById("setting-alert-sound"),
+    liveData: document.getElementById("setting-live-data")
+};
+
+Object.entries(toggles).forEach(([key, input]) => {
+    if (!input) return;
+    input.checked = !!settings[key];
+    input.addEventListener("change", () => {
+        settings[key] = input.checked;
+        saveSettings();
+    });
+});
+
 // Réinitialisation de la simulation
 
 document.getElementById("reset-simulation")
@@ -120,6 +141,9 @@ document.getElementById("reset-settings")
 
         quality.value = settings.quality;
         fps.checked = settings.fps;
+        Object.entries(toggles).forEach(([key, input]) => {
+            if (input) input.checked = !!settings[key];
+        });
 
         saveSettings();
 

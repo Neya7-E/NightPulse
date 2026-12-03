@@ -1,4 +1,26 @@
-import { cityHistory } from './history.js';
+import { cityHistory, restoredSession, clearSavedHistory } from './history.js';
+
+// Bandeau « session restaurée »
+const restoredBox = document.getElementById("history-restored");
+
+if (restoredBox && restoredSession.count) {
+    const since = new Date(restoredSession.since);
+    const today = new Date().toDateString() === since.toDateString();
+    const when = (today ? "aujourd'hui " : "hier ") +
+        since.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+    document.getElementById("history-restored-text").textContent =
+        `Session restaurée : ${restoredSession.count} instantanés depuis ${when}.`;
+    restoredBox.hidden = false;
+}
+
+document.getElementById("history-clear")?.addEventListener("click", () => {
+    clearSavedHistory();
+    cityHistory.splice(0, cityHistory.length - 1);
+    restoredBox.hidden = true;
+    liveMode = true;
+    selectedSnapshot = null;
+    updateTimeMachine();
+});
 
 let liveMode = true;
 let selectedSnapshot = null;

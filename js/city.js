@@ -19,6 +19,12 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 import { devices } from './devices.js';
 
+import { notifyAlerts } from './notifications.js';
+
+import { liveWeather, startLiveWeather, minutesAgo } from './livedata.js';
+
+import './report.js';
+
 import { cityState, analyzeCity } from './pulsecore.js';
 
 import { activateScenario, scenarioState } from './scenarios.js';
@@ -868,6 +874,17 @@ function showDevicePanel(device) {
         device.status === "online"
             ? "● En ligne"
             : "● Hors ligne";
+
+    const source = document.getElementById('device-source');
+    source.replaceChildren();
+    if (device.live && liveWeather.ok) {
+        source.className = 'device-source live';
+        source.textContent = '● Donnée réelle · ' + liveWeather.city +
+            ' · ' + minutesAgo(liveWeather.updatedAt);
+    } else {
+        source.className = 'device-source';
+        source.textContent = 'Donnée simulée';
+    }
 
     document.getElementById('device-battery').textContent =
         "Batterie : " + device.battery + "%";
@@ -1750,8 +1767,31 @@ function updateDashboard() {
     document.getElementById('alert-count').textContent =
         String(cityState.alerts.length).padStart(2, '0');
 
+    notifyAlerts(cityState.alerts);
+
 }
 
+
+// Ouverture d'un capteur depuis une notification
+document.addEventListener('civora-open-device', event => {
+    const device = devices.find(d => d.id === event.detail.deviceId);
+    if (!device) return;
+    const cityView = document.getElementById('city-view');
+    if (!cityView.offsetParent && window.openNightPulsePage) {
+        window.openNightPulsePage('city');
+    }
+    showDevicePanel(device);
+    cityView.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+// Données réelles : rafraîchir l'affichage dès qu'elles arrivent
+document.addEventListener('civora-live-weather', () => {
+    updateDevices();
+    analyzeCity();
+    updateDashboard();
+});
+
+startLiveWeather();
 
 // Première analyse
 

@@ -1,0 +1,17 @@
+{
+  "name": "Civora — La ville qui pense",
+  "short_name": "Civora",
+  "description": "Jumeau numérique d'une ville intelligente : ville 3D, capteurs CivNode, scénarios et alertes.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080b0a",
+  "theme_color": "#0c1310",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
