@@ -1,0 +1,169 @@
+// Navigation NightPulse
+console.log("NightPulse Navigation OK");
+const navigationButtons = document.querySelectorAll(
+    ".navigation button[data-page]"
+);
+
+const pageSections = {
+
+    dashboard: [
+        ".topbar",
+        ".metrics-grid",
+        "#simulator-panel",
+        "#city-view"
+    ],
+
+    city: [
+        "#city-view"
+    ],
+
+    network: [
+        "#network-panel"
+    ],
+
+    simulator: [
+        "#simulator-panel",
+        "#city-view"
+    ],
+
+    analytics: [
+        "#analytics-panel"
+    ],
+
+    guardian: [
+        "#guardian-panel"
+    ],
+
+    history: [
+        "#history-panel",
+        "#city-view"
+    ],
+
+    settings: [
+        "#settings-panel"
+    ]
+
+};
+const pageInfo = {
+
+    dashboard: {
+        title: "Bienvenue dans le futur.",
+        description: "Une ville intelligente, un avenir connecté."
+    },
+
+    city: {
+        title: "Jumeau numérique",
+        description: "Explorez votre ville en trois dimensions."
+    },
+
+    network: {
+        title: "Réseau PulseNode",
+        description: "Supervisez vos objets connectés."
+    },
+
+    simulator: {
+        title: "Simulateur urbain",
+        description: "Anticipez les réactions de votre ville."
+    },
+
+    analytics: {
+        title: "Analyse intelligente",
+        description: "Transformez les données en décisions."
+    },
+
+    guardian: {
+        title: "Centre de sécurité",
+        description: "Détectez les incidents et protégez votre ville."
+    },
+
+    history: {
+        title: "Machine temporelle",
+        description: "Explorez le passé pour comprendre le présent."
+    },
+
+    settings: {
+        title: "Paramètres",
+        description: "Personnalisez votre expérience NightPulse."
+    }
+
+};
+
+const allSections = [
+    ...new Set(
+        Object.values(pageSections).flat()
+    )
+];
+
+function openNightPulsePage(page) {
+
+    if (!pageSections[page]) return;
+
+    // Masquer les sections
+
+    allSections.forEach(selector => {
+
+        document.querySelector(selector)
+            ?.classList.add("page-hidden");
+
+    });
+
+    // Afficher la page sélectionnée
+
+    pageSections[page].forEach(selector => {
+
+        document.querySelector(selector)
+            ?.classList.remove("page-hidden");
+
+    });
+
+    // Actualiser le bouton actif
+
+    navigationButtons.forEach(button => {
+
+        button.classList.toggle(
+            "active",
+            button.dataset.page === page
+        );
+
+    });
+    // Actualisation de l'en-tête
+
+document.querySelector(".topbar")
+    .classList.remove("page-hidden");
+
+document.querySelector(".header-text h2")
+    .textContent = pageInfo[page].title;
+
+document.querySelector(".header-text p:last-child")
+    .textContent = pageInfo[page].description;
+
+document.querySelector(".eyebrow")
+    .textContent = "NIGHTPULSE / " +
+        page.toUpperCase();
+
+// Retour au temps réel hors historique
+
+if (page !== "history") {
+
+    document.getElementById("history-live")?.click();
+
+}
+
+    window.scrollTo(0, 0);
+}
+
+// Événements de navigation
+
+navigationButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        openNightPulsePage(button.dataset.page);
+
+    });
+
+});
+
+// Page initiale
+
+openNightPulsePage("dashboard");
