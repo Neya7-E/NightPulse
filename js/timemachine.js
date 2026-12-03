@@ -60,8 +60,13 @@ function displaySnapshot(snapshot) {
         : "◉ Mode historique";
 
     mode.style.color = liveMode
+<<<<<<< HEAD
         ? "#34d399"
         : "#9cfacd";
+=======
+        ? "#34D399"
+        : "#A78BFA";
+>>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
 }
 
 // Sélection d'un instant
@@ -170,21 +175,33 @@ function updateHistoryChart() {
                     {
                         label: "Santé urbaine",
                         data: [],
+<<<<<<< HEAD
                         borderColor: "#9cfacd",
+=======
+                        borderColor: "#A78BFA",
+>>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
                         tension: 0.4,
                         pointRadius: 2
                     },
                     {
                         label: "Qualité de l'air",
                         data: [],
+<<<<<<< HEAD
                         borderColor: "#34d399",
+=======
+                        borderColor: "#34D399",
+>>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
                         tension: 0.4,
                         pointRadius: 2
                     },
                     {
                         label: "Trafic",
                         data: [],
+<<<<<<< HEAD
                         borderColor: "#29ff98",
+=======
+                        borderColor: "#00D9FF",
+>>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
                         tension: 0.4,
                         pointRadius: 2
                     }
@@ -198,7 +215,11 @@ function updateHistoryChart() {
                 plugins: {
                     legend: {
                         labels: {
+<<<<<<< HEAD
                             color: "#dce6f2"
+=======
+                            color: "#DCE6F2"
+>>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
                         }
                     }
                 },
@@ -208,15 +229,26 @@ function updateHistoryChart() {
                         min: 0,
                         max: 100,
                         ticks: {
+<<<<<<< HEAD
                             color: "#a2ada8"
                         },
                         grid: {
                             color: "#2d4239"
+=======
+                            color: "#8294AD"
+                        },
+                        grid: {
+                            color: "#20384D"
+>>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
                         }
                     },
                     x: {
                         ticks: {
+<<<<<<< HEAD
                             color: "#a2ada8",
+=======
+                            color: "#8294AD",
+>>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
                             maxTicksLimit: 8
                         },
                         grid: {
