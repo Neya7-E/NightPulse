@@ -1290,30 +1290,7 @@ resizeObserver.observe(container);
 
 // Animation et rendu
 
-// Compteur de performance
-let frameCount = 0;
-let lastFPSUpdate = performance.now();
-
-const fpsDisplay = document.createElement("div");
-
-fpsDisplay.style.cssText = `
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    padding: 8px 12px;
-    background: rgba(11, 17, 14, 0.8);
-    color: #29ff98;
-    border: 1px solid #29ff98;
-    border-radius: 8px;
-    font-size: 13px;
-    z-index: 5;
-    pointer-events: none;
-`;
-
 container.style.position = "relative";
-container.appendChild(fpsDisplay);
-
-fpsDisplay.textContent = "FPS : --";
 
 // Zones de pollution atmosphérique
 
@@ -1500,26 +1477,6 @@ if (visualScenario !== previousVisualScenario) {
     previousVisualScenario = visualScenario;
 }
 
-    frameCount++;
-
-const now = performance.now();
-
-if (now - lastFPSUpdate >= 1000) {
-
-    const fps = Math.round(
-        frameCount * 1000 / (now - lastFPSUpdate)
-    );
-
-    fpsDisplay.textContent = `FPS : ${fps}`;
-
-    fpsDisplay.style.color =
-        fps >= 50 ? "#34d399" :
-        fps >= 30 ? "#fbbf24" :
-        "#f87171";
-
-    frameCount = 0;
-    lastFPSUpdate = now;
-} 
     const delta = Math.min(
         trafficClock.getDelta(), 0.05
     );
@@ -1896,9 +1853,6 @@ function applyNightPulseSettings() {
     renderer.setPixelRatio(
         ratios[settings.quality] ?? 1
     );
-
-    fpsDisplay.style.display =
-        settings.fps ? "" : "none";
 
 }
 

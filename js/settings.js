@@ -6,7 +6,6 @@ const isPhone = window.matchMedia(
 
 const defaultSettings = {
     quality: isPhone ? "low" : "medium",
-    fps: false,
     alertToasts: true,
     alertSound: false,
     liveData: true,
@@ -29,7 +28,6 @@ export const settings = {
 };
 
 const quality = document.getElementById("setting-quality");
-const fps = document.getElementById("setting-fps");
 const message = document.getElementById("settings-message");
 
 const qualityButtons = document.querySelectorAll(
@@ -37,7 +35,6 @@ const qualityButtons = document.querySelectorAll(
 );
 
 quality.value = settings.quality;
-fps.checked = settings.fps;
 
 // Actualisation des boutons
 
@@ -95,14 +92,6 @@ qualityButtons.forEach(button => {
 
 });
 
-// Affichage du compteur FPS
-
-fps.addEventListener("change", () => {
-
-    settings.fps = fps.checked;
-    saveSettings();
-
-});
 
 // Alertes et données réelles
 
@@ -140,7 +129,6 @@ document.getElementById("reset-settings")
         Object.assign(settings, defaultSettings);
 
         quality.value = settings.quality;
-        fps.checked = settings.fps;
         Object.entries(toggles).forEach(([key, input]) => {
             if (input) input.checked = !!settings[key];
         });
