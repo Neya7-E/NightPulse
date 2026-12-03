@@ -83,7 +83,7 @@ const pageInfo = {
 
     settings: {
         title: "Paramètres",
-        description: "Personnalisez votre expérience NightPulse."
+        description: "Personnalisez votre expérience Civora."
     }
 
 };
@@ -138,7 +138,7 @@ document.querySelector(".header-text p:last-child")
     .textContent = pageInfo[page].description;
 
 document.querySelector(".eyebrow")
-    .textContent = "NIGHTPULSE / " +
+    .textContent = "CIVORA / " +
         page.toUpperCase();
 
 // Retour au temps réel hors historique
@@ -167,3 +167,35 @@ navigationButtons.forEach(button => {
 // Page initiale
 
 openNightPulsePage("dashboard");
+
+// Menu latéral sur téléphone
+const menuToggle = document.querySelector(".menu-toggle");
+const navBackdrop = document.querySelector(".nav-backdrop");
+
+function setMenu(open) {
+    document.body.classList.toggle("menu-open", open);
+    if (menuToggle) {
+        menuToggle.setAttribute("aria-expanded", String(open));
+        menuToggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+    }
+}
+
+if (menuToggle) {
+    menuToggle.addEventListener("click", () =>
+        setMenu(!document.body.classList.contains("menu-open"))
+    );
+}
+if (navBackdrop) {
+    navBackdrop.addEventListener("click", () => setMenu(false));
+}
+navigationButtons.forEach((button) =>
+    button.addEventListener("click", () => {
+        if (document.body.classList.contains("menu-open")) {
+            setMenu(false);
+            window.scrollTo({ top: 0 });
+        }
+    })
+);
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setMenu(false);
+});

@@ -836,7 +836,7 @@ const measurementLabels = {
     trafficDensity: ["Densité du trafic", "%"],
     averageSpeed: ["Vitesse moyenne", "km/h"],
 
-    consumption: ["Consommation", ""],
+    consumption: ["Consommation", "kW"],
     efficiency: ["Efficacité", "%"],
     streetlights: ["Lampadaires", ""],
 
@@ -1770,7 +1770,7 @@ setInterval(() => {
      updateTimeMachine();
 
     console.log(
-        "Mémoire NightPulse :",
+        "Mémoire Civora :",
         cityHistory.length,
         "instantanés"
     );
