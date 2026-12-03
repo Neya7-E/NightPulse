@@ -1,0 +1,294 @@
+import { devices } from './devices.js';
+import { scenarioState } from './scenarios.js';
+
+const simulationStart = Date.now();
+
+let previousScenario = null;
+let referenceData = new Map();
+
+const normalData = new Map(
+    devices.map(device => [
+        device.id,
+        { ...device.data }
+    ])
+);
+
+// Limiter les valeurs
+
+function clamp(value, min, max) {
+
+    return Math.max(min, Math.min(max, value));
+
+}
+
+// Bruit de mesure
+
+function noise(amplitude) {
+
+    return (Math.random() - 0.5) * 2 * amplitude;
+
+}
+
+// Transition progressive
+
+function smooth(current, target, speed, min, max) {
+
+    const value = current + (target - current) * speed;
+
+    return Math.round(
+        clamp(value, min, max) * 10
+    ) / 10;
+
+}
+
+// Horloge virtuelle
+// Une journée virtuelle = 4 minutes réelles
+
+export function getVirtualHour() {
+
+    const elapsed = (Date.now() - simulationStart) / 1000;
+
+    return (8 + elapsed / 10) % 24;
+
+}
+
+// Heures de pointe
+
+function trafficPeak(hour) {
+
+    const morning = Math.exp(
+        -Math.pow((hour - 8) / 2, 2)
+    );
+
+    const evening = Math.exp(
+        -Math.pow((hour - 18) / 2.5, 2)
+    );
+
+    return Math.max(morning, evening);
+
+}
+
+// Moteur de simulation
+
+export function updateDevices() {
+
+    const scenario = scenarioState.active;
+
+    if (previousScenario !== scenario) {
+
+        referenceData = new Map(
+            devices.map(device => [
+                device.id,
+                { ...device.data }
+            ])
+        );
+
+        previousScenario = scenario;
+
+    }
+
+    const hour = getVirtualHour();
+
+    const dailyCycle = Math.sin(
+        (hour - 9) * Math.PI / 12
+    );
+
+    const peak = trafficPeak(hour);
+
+    const trafficTarget = 15 + peak * 48;
+
+    devices.forEach(device => {
+
+        if (device.status !== "online") return;
+
+        const data = device.data;
+
+        if (forcedThresholds.has(device.id)) {
+
+    Object.assign(
+        data,
+        forcedThresholds.get(device.id)
+    );
+
+    return;
+
+}
+
+        const base = scenario === "normal"
+            ? normalData.get(device.id)
+            : referenceData.get(device.id);
+
+        if (!base) return;
+
+        switch (device.type) {
+
+            case "environment": {
+
+                const temperatureTarget =
+                    base.temperature +
+                    dailyCycle * 4;
+
+                const humidityTarget =
+                    base.humidity -
+                    dailyCycle * 7;
+
+                const airTarget =
+                    base.airQuality -
+                    peak * 12;
+
+                data.temperature = smooth(
+                    data.temperature,
+                    temperatureTarget + noise(0.3),
+                    0.2, 15, 45
+                );
+
+                data.humidity = smooth(
+                    data.humidity,
+                    humidityTarget + noise(0.8),
+                    0.2, 0, 100
+                );
+
+                data.airQuality = smooth(
+                    data.airQuality,
+                    airTarget + noise(0.5),
+                    0.2, 0, 100
+                );
+
+                break;
+            }
+
+            case "mobility": {
+
+                const target =
+                    scenario === "normal"
+                        ? trafficTarget
+                        : base.trafficDensity;
+
+                data.trafficDensity = smooth(
+                    data.trafficDensity,
+                    target + noise(1.5),
+                    0.25, 0, 100
+                );
+
+                const speedTarget =
+                    scenario === "normal"
+                        ? 50 - data.trafficDensity * 0.5
+                        : base.averageSpeed;
+
+                data.averageSpeed = smooth(
+                    data.averageSpeed,
+                    speedTarget + noise(0.5),
+                    0.25, 0, 60
+                );
+
+                break;
+            }
+
+            case "energy": {
+
+                const consumptionTarget =
+                    base.consumption +
+                    peak * 15;
+
+                data.consumption = smooth(
+                    data.consumption,
+                    consumptionTarget + noise(1),
+                    0.2, 0, 250
+                );
+
+                data.efficiency = smooth(
+                    data.efficiency,
+                    base.efficiency + noise(0.5),
+                    0.15, 0, 100
+                );
+
+                break;
+            }
+
+            case "safety": {
+
+                data.temperature = smooth(
+                    data.temperature,
+                    base.temperature +
+                    dailyCycle * 3 + noise(0.2),
+                    0.2, 15, 45
+                );
+
+                break;
+            }
+
+            case "infrastructure": {
+
+                data.waterPressure = smooth(
+                    data.waterPressure,
+                    base.waterPressure -
+                    peak * 0.15 + noise(0.03),
+                    0.15, 0, 5
+                );
+
+                data.vibration = smooth(
+                    data.vibration,
+                    base.vibration +
+                    peak * 0.1 + noise(0.02),
+                    0.15, 0, 2
+                );
+
+                break;
+            }
+
+        }
+
+    });
+
+}
+const forcedThresholds = new Map();
+
+export function simulateThreshold(deviceId) {
+
+    const device = devices.find(
+        device => device.id === deviceId
+    );
+
+    if (!device) return;
+
+    const violations = {
+
+        environment: {
+            airQuality: 35
+        },
+
+        mobility: {
+            trafficDensity: 95,
+            averageSpeed: 5
+        },
+
+        energy: {
+            consumption: 235
+        },
+
+        safety: {
+            riskLevel: 95
+        },
+
+        infrastructure: {
+            waterPressure: 1.2,
+            waterLeak: true
+        }
+
+    };
+
+    const values = violations[device.type];
+
+    if (!values) return;
+
+    forcedThresholds.set(deviceId, values);
+
+    Object.assign(device.data, values);
+
+}
+
+export function clearThresholds() {
+
+    forcedThresholds.clear();
+
+}

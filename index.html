@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>NightPulse | Au-delà du visible</title>
+
+    <link rel="stylesheet" href="css/style.css?v=3">
+    <link rel="stylesheet" href="css/cinematic.css?v=3">
+</head>
+
+<body>
+
+    <div id="app">
+
+        <aside class="sidebar">
+
+            <div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M5 24h10l5-13 8 26 5-13h10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <h1>NightPulse</h1>
+                <p>Au-delà du visible</p>
+            </div>
+
+            <div class="nav-caption">ESPACE DE COMMANDE</div><nav class="navigation">
+
+    <button class="active" data-page="dashboard"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg><span>Centre de contrôle</span></button>
+
+    <button data-page="city"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10"/></svg><span>Jumeau numérique</span></button>
+
+    <button data-page="network"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v6 M5 20v-5h14v5 M12 9v6 M9 3h6 M2 20h6 M16 20h6"/></svg><span>Réseau PulseNode</span></button>
+
+    <button data-page="simulator"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18 M12 3v18 M5 5l14 14 M19 5L5 19"/></svg><span>Simulateur urbain</span></button>
+
+    <button data-page="analytics"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V4 M3 20h18 M7 15l5-6 4 3 5-8"/></svg><span>Analyse intelligente</span></button>
+
+    <button data-page="guardian"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 4v6c0 5-5 9-9 10-4-1-9-5-9-10V6z M12 7v6 M12 16v1"/></svg><span>Sécurité et alertes</span></button>
+
+    <button data-page="history"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-7 M3 3v6h6 M12 7v5l4 2"/></svg><span>Machine temporelle</span></button>
+
+    <button data-page="settings"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16 M4 12h16 M4 18h16 M8 3v6 M16 9v6 M10 15v6"/></svg><span>Paramètres</span></button>
+
+</nav><div class="sidebar-footer"><span class="status-dot"></span><div><strong>PulseCore</strong><small>Environnement simulé</small></div><span class="version">02</span></div>
+
+        </aside>
+
+        <main class="main-content">
+
+    <header class="topbar">
+
+        <div class="header-text">
+            <p class="eyebrow">NIGHTPULSE / CENTRE DE COMMANDE</p>
+
+            <h2>Bienvenue dans le futur.</h2>
+
+            <p>Une ville intelligente, un avenir connecté.</p>
+        </div>
+
+        <div class="system-status">
+            <span class="status-dot"></span>
+            Simulation active
+        </div>
+
+    </header>
+
+    <section class="metrics-grid">
+
+        <article class="metric-card">
+            <p>Santé urbaine</p>
+            <h3 id="city-health">96%</h3>
+            <span>Indice de performance</span>
+        </article>
+
+        <article class="metric-card">
+            <p>Capteurs actifs</p>
+            <h3 id="active-sensors">128</h3>
+            <span>Réseau PulseNode</span>
+        </article>
+
+        <article class="metric-card">
+            <p>Énergie</p>
+            <h3 id="energy-level">74%</h3>
+            <span>Consommation urbaine</span>
+        </article>
+
+        <article class="metric-card">
+            <p>Alertes</p>
+            <h3 id="alert-count">02</h3>
+            <span>Événements détectés</span>
+        </article>
+
+    </section>
+
+    <section id="simulator-panel">
+
+    <div class="section-header">
+        <div>
+            <h2>Simulateur urbain</h2>
+            <p>Explorez les réactions de votre ville.</p>
+        </div>
+        <span>SIMULATION</span>
+    </div>
+
+    <div class="scenario-buttons">
+
+        <button id="scenario-normal" class="scenario-btn active">
+            Mode normal
+        </button>
+
+        <button id="scenario-traffic" class="scenario-btn">
+            Embouteillage
+        </button>
+        <button id="scenario-pollution" class="scenario-btn">
+          Pollution atmosphérique
+        </button>
+        <button id="scenario-blackout" class="scenario-btn">
+         Panne électrique
+        </button>
+        <button id="scenario-rain" class="scenario-btn">
+    Pluie intense
+</button>
+
+<button id="scenario-leak" class="scenario-btn">
+    Fuite d'eau
+</button>
+
+<button id="scenario-eco" class="scenario-btn">
+    Mode écologique
+</button>
+
+    </div>
+
+</section>
+
+    <section id="city-view">
+
+        <div class="section-header">
+
+            <div>
+                <h2>La ville vivante</h2>
+                <p>Explorez la ville de demain.</p>
+            </div>
+
+            <span>JUMEAU NUMÉRIQUE</span>
+
+        </div>
+
+        <div id="city-canvas"></div><div class="city-caption"><span><i></i> Flux de données simulées</span><span>Rotation · Zoom · Sélection des capteurs</span></div>
+        <!-- Jumeau numérique PulseNode -->
+
+<div id="device-panel" class="device-panel hidden">
+
+    <div class="device-panel-header">
+
+        <span>JUMEAU NUMÉRIQUE</span>
+
+        <button id="close-device-panel">×</button>
+
+    </div>
+
+    <h2 id="device-name"></h2>
+
+    <p id="device-location"></p>
+
+    <p id="device-status"></p>
+
+    <div id="device-data"></div>
+
+    <div class="device-footer">
+
+        <p id="device-battery"></p>
+
+        <p id="device-connection"></p>
+
+    </div>
+
+    <small>Données simulées</small>
+
+</div>
+
+    </section>
+    <section id="analytics-panel">
+
+    <div class="section-header">
+        <div>
+            <h2>Analyse intelligente</h2>
+            <p>Comprendre la ville en temps réel.</p>
+        </div>
+        <span>ANALYSE PULSECORE</span>
+    </div>
+
+    <div id="analytics-grid"></div>
+
+    <div class="analytics-chart">
+        <h3>Évolution urbaine</h3>
+        <p>Historique des dernières mesures</p>
+
+        <div class="chart-container">
+            <canvas id="urban-chart"></canvas>
+        </div>
+    </div>
+
+</section>
+<section id="guardian-panel">
+
+    <div class="section-header">
+        <div>
+            <h2>NightPulse Guardian</h2>
+            <p>Surveillance intelligente de la ville.</p>
+        </div>
+
+        <span>SYSTÈME GUARDIAN</span>
+    </div>
+
+    <div class="guardian-stats">
+
+        <article class="guardian-stat">
+            <p>Alertes actives</p>
+            <h3 id="guardian-total">0</h3>
+        </article>
+
+        <article class="guardian-stat critical">
+            <p>Alertes critiques</p>
+            <h3 id="guardian-critical">0</h3>
+        </article>
+
+        <article class="guardian-stat warning">
+            <p>Avertissements</p>
+            <h3 id="guardian-warning">0</h3>
+        </article>
+
+    </div>
+
+    <div class="guardian-heading">
+        <h3>Centre des alertes</h3>
+        <span id="guardian-status">
+            Surveillance active
+        </span>
+    </div>
+
+    <div id="guardian-alerts"></div>
+
+</section>
+<section id="history-panel">
+
+    <div class="section-header">
+        <div>
+            <h2>Machine temporelle</h2>
+            <p>Explorez la mémoire de votre ville.</p>
+        </div>
+
+        <span>TIME MACHINE</span>
+    </div>
+
+    <div class="history-controls">
+
+        <div class="history-header">
+
+            <div>
+                <p>INSTANT SÉLECTIONNÉ</p>
+                <h2 id="history-time">--:--:--</h2>
+                <span id="history-scenario">
+                    Mode normal
+                </span>
+            </div>
+
+            <div id="history-mode">
+                ● Temps réel
+            </div>
+
+        </div>
+
+        <input type="range"
+               id="history-slider"
+               min="0"
+               max="0"
+               value="0">
+
+        <div class="history-labels">
+            <span id="history-start">Passé</span>
+            <span id="history-end">Présent</span>
+        </div>
+
+        <div class="history-buttons">
+
+            <button id="history-prev">
+                ◀ Précédent
+            </button>
+
+            <button id="history-next">
+                Suivant ▶
+            </button>
+
+            <button id="history-live">
+                Retour au présent
+            </button>
+
+        </div>
+
+    </div>
+
+    <div id="history-metrics">
+
+        <article class="history-card">
+            <p>Santé urbaine</p>
+            <h3 id="history-health">--%</h3>
+        </article>
+
+        <article class="history-card">
+            <p>Consommation énergétique</p>
+            <h3 id="history-energy">--</h3>
+        </article>
+
+        <article class="history-card">
+            <p>Qualité de l'air</p>
+            <h3 id="history-air">--</h3>
+        </article>
+
+        <article class="history-card">
+            <p>Densité du trafic</p>
+            <h3 id="history-traffic">--%</h3>
+        </article>
+
+        <article class="history-card">
+            <p>Capteurs actifs</p>
+            <h3 id="history-sensors">--</h3>
+        </article>
+
+        <article class="history-card">
+            <p>Alertes détectées</p>
+            <h3 id="history-alert-count">--</h3>
+        </article>
+
+    </div>
+
+    <div class="history-chart">
+
+        <h3>Évolution de la ville</h3>
+
+        <p>Analyse des données historiques.</p>
+
+        <div class="chart-container">
+            <canvas id="history-chart"></canvas>
+        </div>
+
+    </div>
+
+    <div class="history-footer">
+        <span id="history-count">
+            0 instantané enregistré
+        </span>
+
+        <span>Archives de simulation</span>
+    </div>
+
+</section>
+<!-- Réseau PulseNode -->
+
+<section id="network-panel">
+
+    <div class="section-header">
+        <div>
+            <h2>Réseau PulseNode</h2>
+            <p>Supervision des objets connectés.</p>
+        </div>
+        <span>IoT NETWORK</span>
+    </div>
+
+    <div class="pulsenode-identity">
+
+    <div class="pulsenode-visual">
+
+        <div class="pulse-orbit orbit-one"></div>
+        <div class="pulse-orbit orbit-two"></div>
+
+        <div class="pulsenode-object">
+
+            <span class="node-model">X1</span>
+
+            <div class="node-light"></div>
+
+            <span class="node-brand">PULSENODE</span>
+
+            <div class="node-vents"></div>
+
+        </div>
+
+        <span class="node-caption">
+            PROTOTYPE VIRTUEL / X1
+        </span>
+
+    </div>
+
+    <div class="pulsenode-description">
+
+        <span class="product-label">
+            NIGHTPULSE TECHNOLOGIES
+        </span>
+
+        <h2>PulseNode X1</h2>
+
+        <h3>Un objet. Une ville. Des milliers de données.</h3>
+
+        <p>
+            PulseNode X1 est une station connectée
+            modulaire conçue pour observer les phénomènes
+            urbains, détecter les anomalies et faciliter
+            la prise de décision.
+        </p>
+
+        <p>
+            Installé dans les espaces publics, il transmet
+            ses mesures à son jumeau numérique NightPulse.
+        </p>
+
+        <div class="product-tags">
+            <span>Modulaire</span>
+            <span>Énergie solaire</span>
+            <span>IoT</span>
+            <span>Temps réel</span>
+        </div>
+
+        <div class="product-specs">
+
+            <div>
+                <strong>5</strong>
+                <span>Modules</span>
+            </div>
+
+            <div>
+                <strong>3</strong>
+                <span>Protocoles</span>
+            </div>
+
+            <div>
+                <strong>24/7</strong>
+                <span>Surveillance</span>
+            </div>
+
+        </div>
+
+        <small>
+            Concept expérimental — données simulées.
+        </small>
+
+    </div>
+
+</div>
+
+    <div class="network-stats">
+
+        <article class="network-stat">
+            <p>Capteurs enregistrés</p>
+            <h3 id="network-total">0</h3>
+        </article>
+
+        <article class="network-stat">
+            <p>Capteurs en ligne</p>
+            <h3 id="network-online">0</h3>
+        </article>
+
+        <article class="network-stat">
+            <p>Capteurs hors ligne</p>
+            <h3 id="network-offline">0</h3>
+        </article>
+
+        <article class="network-stat">
+            <p>Batterie moyenne</p>
+            <h3 id="network-battery">0%</h3>
+        </article>
+
+    </div>
+
+    <div class="network-toolbar">
+
+        <input type="search"
+               id="network-search"
+               placeholder="Rechercher un capteur...">
+
+        <select id="network-filter">
+            <option value="all">Tous les capteurs</option>
+            <option value="environment">Environnement</option>
+            <option value="mobility">Mobilité</option>
+            <option value="energy">Énergie</option>
+            <option value="safety">Sécurité</option>
+            <option value="infrastructure">Infrastructure</option>
+        </select>
+
+        <select id="network-status">
+            <option value="all">Tous les états</option>
+            <option value="online">En ligne</option>
+            <option value="offline">Hors ligne</option>
+        </select>
+
+    </div>
+
+    <div id="network-grid"></div>
+
+</section>
+<section id="settings-panel">
+
+    <div class="section-header">
+        <div>
+            <h2>Paramètres du système</h2>
+            <p>Personnalisez votre expérience NightPulse.</p>
+        </div>
+        <span>CONFIGURATION</span>
+    </div>
+
+    <div class="settings-group">
+
+        <h3>Affichage et performances</h3>
+
+        <div class="setting-row">
+            <div>
+                <h4>Qualité graphique</h4>
+                <p>Résolution du jumeau numérique.</p>
+            </div>
+
+            <select id="setting-quality" hidden>
+    <option value="low">Économique</option>
+    <option value="medium">Équilibrée</option>
+    <option value="high">Haute qualité</option>
+</select>
+
+<div class="quality-selector">
+    <button type="button" data-quality="low">
+        Économique
+    </button>
+
+    <button type="button" data-quality="medium">
+        Équilibrée
+    </button>
+
+    <button type="button" data-quality="high">
+        Haute qualité
+    </button>
+</div>
+        <div class="setting-row">
+            <div>
+                <h4>Compteur FPS</h4>
+                <p>Afficher les performances.</p>
+            </div>
+
+            <input type="checkbox" id="setting-fps" checked>
+        </div>
+
+    </div>
+
+    <div class="settings-group">
+
+        <h3>Gestion de la simulation</h3>
+
+        <div class="setting-row">
+            <div>
+                <h4>Réinitialiser le scénario</h4>
+                <p>Revenir au mode normal.</p>
+            </div>
+
+            <button id="reset-simulation">
+                Réinitialiser
+            </button>
+        </div>
+
+        <div class="setting-row">
+            <div>
+                <h4>Préférences par défaut</h4>
+                <p>Restaurer la configuration initiale.</p>
+            </div>
+
+            <button id="reset-settings">
+                Restaurer
+            </button>
+        </div>
+
+    </div>
+
+    <div class="settings-group">
+
+        <h3>À propos de NightPulse</h3>
+
+        <p>NightPulse — Au-delà du visible</p>
+        <p>Version 2.0.0</p>
+        <p>PulseNode X1 — Jumeau numérique</p>
+        <p>Mode : Simulation virtuelle</p>
+        <p>Nuit de l'Info 2026</p>
+
+    </div>
+
+    <p id="settings-message"></p>
+
+</section>
+</main>
+
+    </div>
+
+    <script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+}
+</script>
+
+<script type="module" src="js/city.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
