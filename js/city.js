@@ -742,7 +742,7 @@ function updateTraffic() {
 const sensorSignals = [];
 const pulseNodes = [];
 
-// Générateur de capteurs PulseNode
+// Générateur de capteurs CivNode
 
 function createPulseNode(device) {
 
@@ -1559,7 +1559,7 @@ vehicles.forEach(vehicle => {
 
     coreRing.position.y =
         7.5 + Math.sin(performance.now() * 0.002) * 0.4;
-    // Animation des signaux PulseNode
+    // Animation des signaux CivNode
 
 const pulse = (performance.now() % 2000) / 2000;
 

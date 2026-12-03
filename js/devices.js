@@ -1,10 +1,10 @@
-// Réseau intelligent PulseNode
+// Réseau intelligent CivNode
 
 export const devices = [
 
     {
-        id: "PN-001",
-        name: "PulseNode Environnement",
+        id: "CN-001",
+        name: "CivNode Environnement",
         type: "environment",
         location: "Parc Nord",
         color: 0x34d399,
@@ -20,8 +20,8 @@ export const devices = [
     },
 
     {
-        id: "PN-002",
-        name: "PulseNode Mobilité",
+        id: "CN-002",
+        name: "CivNode Mobilité",
         type: "mobility",
         location: "Carrefour Central",
         color: 0x29ff98,
@@ -37,8 +37,8 @@ export const devices = [
     },
 
     {
-        id: "PN-003",
-        name: "PulseNode Énergie",
+        id: "CN-003",
+        name: "CivNode Énergie",
         type: "energy",
         location: "Quartier Est",
         color: 0xfbbf24,
@@ -54,8 +54,8 @@ export const devices = [
     },
 
     {
-        id: "PN-004",
-        name: "PulseNode Sécurité",
+        id: "CN-004",
+        name: "CivNode Sécurité",
         type: "safety",
         location: "Quartier Ouest",
         color: 0xf87171,
@@ -71,8 +71,8 @@ export const devices = [
     },
 
     {
-        id: "PN-005",
-        name: "PulseNode Infrastructure",
+        id: "CN-005",
+        name: "CivNode Infrastructure",
         type: "infrastructure",
         location: "Parc Sud",
         color: 0x9cfacd,
@@ -89,7 +89,7 @@ export const devices = [
 
 ];
 
-// Extension du réseau PulseNode
+// Extension du réseau CivNode
 
 const templates = [...devices];
 
@@ -131,7 +131,7 @@ networkConfig.forEach(config => {
 
         devices.push({
             ...template,
-            id: "PN-" + String(number).padStart(3, "0"),
+            id: "CN-" + String(number).padStart(3, "0"),
             location: "Secteur " + locationIndex,
             position: { ...position },
             battery: 75 + Math.floor(Math.random() * 26),

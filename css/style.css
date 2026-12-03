@@ -327,7 +327,7 @@ button {
         grid-template-columns: 1fr;
     }
 }
-/* Jumeau numérique PulseNode */
+/* Jumeau numérique CivNode */
 
 .device-panel {
     position: absolute;
@@ -872,7 +872,7 @@ button {
 .page-hidden {
     display: none !important;
 }
-/* Réseau PulseNode */
+/* Réseau CivNode */
 
 #network-panel {
     padding: 24px;
@@ -1037,7 +1037,7 @@ button {
         grid-template-columns: 1fr;
     }
 }
-/* Identité PulseNode X1 */
+/* Identité CivNode X1 */
 
 .pulsenode-identity {
     display: grid;

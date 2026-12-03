@@ -57,7 +57,7 @@ const pageInfo = {
     },
 
     network: {
-        title: "Réseau PulseNode",
+        title: "Réseau CivNode",
         description: "Supervisez vos objets connectés."
     },
 
