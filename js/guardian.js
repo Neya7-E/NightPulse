@@ -71,11 +71,7 @@ export function updateGuardian() {
     if (alerts.length === 0) {
 
         status.textContent = "● Système stable";
-<<<<<<< HEAD
         status.style.color = "#34d399";
-=======
-        status.style.color = "#34D399";
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
 
         container.innerHTML = `
             <div class="guardian-empty">
@@ -94,13 +90,8 @@ export function updateGuardian() {
         : "● Surveillance renforcée";
 
     status.style.color = critical.length > 0
-<<<<<<< HEAD
         ? "#f87171"
         : "#fbbf24";
-=======
-        ? "#F87171"
-        : "#FBBF24";
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
 
     // Priorité aux alertes critiques
 

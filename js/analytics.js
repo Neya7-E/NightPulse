@@ -9,41 +9,25 @@ export function updateAnalytics() {
             label: "Qualité de l'air",
             value: cityState.airQuality,
             unit: "/100",
-<<<<<<< HEAD
             color: "#34d399"
-=======
-            color: "#34D399"
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
         },
         {
             label: "Densité du trafic",
             value: cityState.traffic,
             unit: "%",
-<<<<<<< HEAD
             color: "#29ff98"
-=======
-            color: "#00D9FF"
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
         },
         {
             label: "Efficacité énergétique",
             value: cityState.efficiency,
             unit: "%",
-<<<<<<< HEAD
             color: "#fbbf24"
-=======
-            color: "#FBBF24"
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
         },
         {
             label: "Humidité",
             value: cityState.humidity,
             unit: "%",
-<<<<<<< HEAD
             color: "#9cfacd"
-=======
-            color: "#A78BFA"
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
         }
     ];
 
@@ -97,33 +81,21 @@ function updateChart() {
                     {
                         label: "Qualité de l'air",
                         data: [],
-<<<<<<< HEAD
                         borderColor: "#34d399",
-=======
-                        borderColor: "#34D399",
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
                         tension: 0.4,
                         pointRadius: 2
                     },
                     {
                         label: "Trafic",
                         data: [],
-<<<<<<< HEAD
                         borderColor: "#29ff98",
-=======
-                        borderColor: "#00D9FF",
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
                         tension: 0.4,
                         pointRadius: 2
                     },
                     {
                         label: "Efficacité",
                         data: [],
-<<<<<<< HEAD
                         borderColor: "#fbbf24",
-=======
-                        borderColor: "#FBBF24",
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
                         tension: 0.4,
                         pointRadius: 2
                     }
@@ -138,11 +110,7 @@ function updateChart() {
                 plugins: {
                     legend: {
                         labels: {
-<<<<<<< HEAD
                             color: "#dce6f2"
-=======
-                            color: "#DCE6F2"
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
                         }
                     }
                 },
@@ -152,27 +120,16 @@ function updateChart() {
                         min: 0,
                         max: 100,
                         ticks: {
-<<<<<<< HEAD
                             color: "#a2ada8"
                         },
                         grid: {
                             color: "#2d4239"
-=======
-                            color: "#8294AD"
-                        },
-                        grid: {
-                            color: "#20384D"
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
                         }
                     },
 
                     x: {
                         ticks: {
-<<<<<<< HEAD
                             color: "#a2ada8",
-=======
-                            color: "#8294AD",
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
                             maxTicksLimit: 6
                         },
                         grid: {

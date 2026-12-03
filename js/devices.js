@@ -7,11 +7,7 @@ export const devices = [
         name: "PulseNode Environnement",
         type: "environment",
         location: "Parc Nord",
-<<<<<<< HEAD
         color: 0x34d399,
-=======
-        color: 0x34D399,
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
         position: { x: -10, z: 10 },
         status: "online",
         connection: "LoRaWAN",
@@ -28,11 +24,7 @@ export const devices = [
         name: "PulseNode Mobilité",
         type: "mobility",
         location: "Carrefour Central",
-<<<<<<< HEAD
         color: 0x29ff98,
-=======
-        color: 0x00D9FF,
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
         position: { x: -6.5, z: -1.5 },
         status: "online",
         connection: "5G",
@@ -49,11 +41,7 @@ export const devices = [
         name: "PulseNode Énergie",
         type: "energy",
         location: "Quartier Est",
-<<<<<<< HEAD
         color: 0xfbbf24,
-=======
-        color: 0xFBBF24,
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
         position: { x: 11.8, z: 5 },
         status: "online",
         connection: "Wi-Fi",
@@ -70,11 +58,7 @@ export const devices = [
         name: "PulseNode Sécurité",
         type: "safety",
         location: "Quartier Ouest",
-<<<<<<< HEAD
         color: 0xf87171,
-=======
-        color: 0xF87171,
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
         position: { x: -11.8, z: -5 },
         status: "online",
         connection: "5G",
@@ -91,11 +75,7 @@ export const devices = [
         name: "PulseNode Infrastructure",
         type: "infrastructure",
         location: "Parc Sud",
-<<<<<<< HEAD
         color: 0x9cfacd,
-=======
-        color: 0xA78BFA,
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
         position: { x: 10, z: -10 },
         status: "online",
         connection: "LoRaWAN",

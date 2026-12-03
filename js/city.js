@@ -36,11 +36,7 @@ const container = document.getElementById('city-canvas');
 // Création de la scène
 const scene = new THREE.Scene();
 
-<<<<<<< HEAD
 scene.background = new THREE.Color(0x0b110e);
-=======
-scene.background = new THREE.Color(0x050914);
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
 
 
 // Création de la caméra
@@ -96,17 +92,10 @@ function createWindows(building, width, height, depth) {
     const geometry = new THREE.PlaneGeometry(0.35, 0.45);
 
     const colors = [
-<<<<<<< HEAD
         0x29ff98,
         0x73f6b7,
         0xffe4a3,
         0x2b3d35
-=======
-        0x00D9FF,
-        0x8B5CF6,
-        0xFFE4A3,
-        0x203047
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
     ];
 
     const floors = Math.floor(height / 0.8);
@@ -226,11 +215,7 @@ function createBuilding(x, z, width, height, depth, color) {
 const edges = new THREE.EdgesGeometry(geometry);
 
 const edgeMaterial = new THREE.LineBasicMaterial({
-<<<<<<< HEAD
     color: 0x29ff98,
-=======
-    color: 0x00D9FF,
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
     transparent: true,
     opacity: 0.45
 });
@@ -249,19 +234,11 @@ return building;}
 // Palette architecturale de NightPulse
 
 const buildingColors = [
-<<<<<<< HEAD
     0x1e3028,
     0x263b32,
     0x334940,
     0x283630,
     0x3d5148
-=======
-    0x101F38,
-    0x172B45,
-    0x263B55,
-    0x25203F,
-    0x34495E
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
 ];
 
 // ==========================================
@@ -308,11 +285,7 @@ createBuilding(x, z, width, height, depth, color);
 // Tour centrale PulseCore
 
 const coreTower = createBuilding(
-<<<<<<< HEAD
     0, 0, 3.6, 16, 3.6, 0x263b32
-=======
-    0, 0, 3.6, 16, 3.6, 0x172B45
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
 );
 
 coreTower.name = "PulseCore";
@@ -323,11 +296,7 @@ const antennaGeometry = new THREE.CylinderGeometry(
 );
 
 const antennaMaterial = new THREE.MeshBasicMaterial({
-<<<<<<< HEAD
     color: 0x29ff98
-=======
-    color: 0x00D9FF
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
 });
 
 const antenna = new THREE.Mesh(
@@ -345,11 +314,7 @@ const ringGeometry = new THREE.TorusGeometry(
 );
 
 const ringMaterial = new THREE.MeshBasicMaterial({
-<<<<<<< HEAD
     color: 0x29ff98
-=======
-    color: 0x00D9FF
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
 });
 
 const coreRing = new THREE.Mesh(
@@ -369,11 +334,7 @@ coreTower.add(coreRing);
 const groundGeometry = new THREE.PlaneGeometry(60, 60);
 
 const groundMaterial = new THREE.MeshStandardMaterial({
-<<<<<<< HEAD
     color: 0x1e3028
-=======
-    color: 0x101F38
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
 });
 
 const ground = new THREE.Mesh(
@@ -394,11 +355,7 @@ function createRoad(x, z, width, length) {
     );
 
     const material = new THREE.MeshStandardMaterial({
-<<<<<<< HEAD
         color: 0x0f1814,
-=======
-        color: 0x080F1C,
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
         roughness: 0.95,
         metalness: 0.0
     });
@@ -464,11 +421,7 @@ const markingGeometry =
 
 const markingMaterial =
     new THREE.MeshBasicMaterial({
-<<<<<<< HEAD
         color: 0xa2ada8
-=======
-        color: 0x8294AD
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
     });
 
 const roadMarkings = new THREE.InstancedMesh(
@@ -511,11 +464,7 @@ const crossingGeometry =
 
 const crossingMaterial =
     new THREE.MeshBasicMaterial({
-<<<<<<< HEAD
         color: 0xd1d9d6
-=======
-        color: 0xB8C7D9
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
     });
 
 const crossings = new THREE.InstancedMesh(
@@ -565,11 +514,7 @@ const car = new THREE.Group();
 const carBody = new THREE.Mesh(
     new THREE.BoxGeometry(0.32, 0.22, 0.65),
     new THREE.MeshBasicMaterial({
-<<<<<<< HEAD
         color: 0x29ff98
-=======
-        color: 0x00D9FF
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
     })
 );
 
@@ -581,11 +526,7 @@ car.add(carBody);
 const carRoof = new THREE.Mesh(
     new THREE.BoxGeometry(0.26, 0.15, 0.32),
     new THREE.MeshBasicMaterial({
-<<<<<<< HEAD
         color: 0xa2ada8
-=======
-        color: 0x8294AD
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
     })
 );
 
@@ -811,11 +752,7 @@ function createPulseNode(device) {
     const base = new THREE.Mesh(
         new THREE.BoxGeometry(0.5, 0.2, 0.5),
         new THREE.MeshStandardMaterial({
-<<<<<<< HEAD
             color: 0x334940
-=======
-            color: 0x263B55
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
         })
     );
 
@@ -826,11 +763,7 @@ function createPulseNode(device) {
     const pole = new THREE.Mesh(
         new THREE.CylinderGeometry(0.04, 0.04, 1.5, 12),
         new THREE.MeshStandardMaterial({
-<<<<<<< HEAD
             color: 0xa2ada8
-=======
-            color: 0x8294AD
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
         })
     );
 
@@ -1059,13 +992,8 @@ function createTree(x, z) {
     const leaves = new THREE.Mesh(
         new THREE.IcosahedronGeometry(0.38, 1),
         new THREE.MeshStandardMaterial({
-<<<<<<< HEAD
             color: 0x169b62,
             emissive: 0x06452c,
-=======
-            color: 0x169B62,
-            emissive: 0x06452C,
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
             emissiveIntensity: 0.4,
             roughness: 0.8
         })
@@ -1088,11 +1016,7 @@ function createPark(x, z) {
     const park = new THREE.Mesh(
         new THREE.BoxGeometry(3.2, 0.1, 3.2),
         new THREE.MeshStandardMaterial({
-<<<<<<< HEAD
             color: 0x123e30,
-=======
-            color: 0x123E30,
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
             roughness: 0.9
         })
     );
@@ -1118,11 +1042,7 @@ function createPark(x, z) {
     const fountain = new THREE.Mesh(
         new THREE.CylinderGeometry(0.45, 0.5, 0.15, 32),
         new THREE.MeshBasicMaterial({
-<<<<<<< HEAD
             color: 0x29ff98
-=======
-            color: 0x00D9FF
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
         })
     );
 
@@ -1150,11 +1070,7 @@ const poleGeometry =
 
 const poleMaterial =
     new THREE.MeshStandardMaterial({
-<<<<<<< HEAD
         color: 0xa2ada8,
-=======
-        color: 0x8294AD,
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
         metalness: 0.5
     });
 
@@ -1163,11 +1079,7 @@ const bulbGeometry =
 
 const bulbMaterial =
     new THREE.MeshBasicMaterial({
-<<<<<<< HEAD
         color: 0xecfff7
-=======
-        color: 0xB5F5FF
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
     });
 
 const streetPoles = new THREE.InstancedMesh(
@@ -1258,11 +1170,7 @@ for (let x = -27.5; x <= 27.5; x += 5) {
         );
 
         trafficLights.setColorAt(
-<<<<<<< HEAD
             lightIndex++, new THREE.Color(0x00ff66)
-=======
-            lightIndex++, new THREE.Color(0x00FF66)
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
         );
 
         trafficLightDummy.position.set(
@@ -1276,11 +1184,7 @@ for (let x = -27.5; x <= 27.5; x += 5) {
         );
 
         trafficLights.setColorAt(
-<<<<<<< HEAD
             lightIndex++, new THREE.Color(0xff3344)
-=======
-            lightIndex++, new THREE.Color(0xFF3344)
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
         );
     }
 }
@@ -1293,13 +1197,8 @@ scene.add(trafficLights);
 
 let greenAxis = "z";
 
-<<<<<<< HEAD
 const greenLight = new THREE.Color(0x00ff66);
 const redLight = new THREE.Color(0xff3344);
-=======
-const greenLight = new THREE.Color(0x00FF66);
-const redLight = new THREE.Color(0xFF3344);
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
 
 function updateTrafficLights() {
 
@@ -1322,11 +1221,7 @@ function updateTrafficLights() {
 }
 
 setInterval(updateTrafficLights, 8000);
-<<<<<<< HEAD
 const grid = new THREE.GridHelper(60, 60, 0x29ff98, 0x2d4239);
-=======
-const grid = new THREE.GridHelper(60, 60, 0x00D9FF, 0x20384D);
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
 grid.position.y = 0.01;
 
 scene.add(grid);
@@ -1343,11 +1238,7 @@ const ambientLight = new THREE.AmbientLight(
 scene.add(ambientLight);
 
 const directionalLight = new THREE.DirectionalLight(
-<<<<<<< HEAD
     0x29ff98,
-=======
-    0x00D9FF,
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
     3
 );
 
@@ -1393,15 +1284,9 @@ fpsDisplay.style.cssText = `
     top: 10px;
     left: 10px;
     padding: 8px 12px;
-<<<<<<< HEAD
     background: rgba(11, 17, 14, 0.8);
     color: #29ff98;
     border: 1px solid #29ff98;
-=======
-    background: rgba(5, 9, 20, 0.8);
-    color: #00D9FF;
-    border: 1px solid #00D9FF;
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
     border-radius: 8px;
     font-size: 13px;
     z-index: 5;
@@ -1445,11 +1330,7 @@ pollutionZones.forEach(zone => {
     );
 
     const material = new THREE.PointsMaterial({
-<<<<<<< HEAD
     color: 0x96734b,
-=======
-    color: 0x96734B,
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
     size: 1.5,
     transparent: true,
     opacity: 0.12,
@@ -1495,11 +1376,7 @@ function updateBlackout() {
                 index++,
                 new THREE.Color(
                     blackout && affected
-<<<<<<< HEAD
                     ? 0x0b110e
-=======
-                    ? 0x050914
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
                     : 0xffffff
                 )
             );
@@ -1527,11 +1404,7 @@ rainGeometry.setAttribute(
 );
 
 const rainMaterial = new THREE.PointsMaterial({
-<<<<<<< HEAD
     color: 0x93ffcb,
-=======
-    color: 0x80CFFF,
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
     size: 0.18,
     transparent: true,
     opacity: 0.65
@@ -1549,11 +1422,7 @@ scene.add(rain);
 // Simulation de fuite d'eau
 
 const leakMaterial = new THREE.MeshBasicMaterial({
-<<<<<<< HEAD
     color: 0x29ff98,
-=======
-    color: 0x0099FF,
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
     transparent: true,
     opacity: 0.45,
     depthWrite: false
@@ -1573,13 +1442,8 @@ scene.add(waterLeak);
 
 // Ambiance écologique
 
-<<<<<<< HEAD
 const normalAtmosphere = new THREE.Color(0x0b110e);
 const ecoAtmosphere = new THREE.Color(0x08251f);
-=======
-const normalAtmosphere = new THREE.Color(0x050914);
-const ecoAtmosphere = new THREE.Color(0x08251F);
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
 
 // Contrôle temporel de la ville
 
@@ -1632,15 +1496,9 @@ if (now - lastFPSUpdate >= 1000) {
     fpsDisplay.textContent = `FPS : ${fps}`;
 
     fpsDisplay.style.color =
-<<<<<<< HEAD
         fps >= 50 ? "#34d399" :
         fps >= 30 ? "#fbbf24" :
         "#f87171";
-=======
-        fps >= 50 ? "#34D399" :
-        fps >= 30 ? "#FBBF24" :
-        "#F87171";
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
 
     frameCount = 0;
     lastFPSUpdate = now;
@@ -1770,19 +1628,11 @@ const ecoActive = visualScenario === "eco";
 
 
 directionalLight.color.setHex(
-<<<<<<< HEAD
     ecoActive ? 0x34d399 : 0x29ff98
 );
 
 ground.material.color.setHex(
     ecoActive ? 0x164a35 : 0x1e3028
-=======
-    ecoActive ? 0x34D399 : 0x00D9FF
-);
-
-ground.material.color.setHex(
-    ecoActive ? 0x164A35 : 0x101F38
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
 );
 scene.background.lerp(
     ecoActive ? ecoAtmosphere : normalAtmosphere,
@@ -1836,17 +1686,10 @@ function updateGuardianVisuals() {
         );
 
         const color = isCritical
-<<<<<<< HEAD
             ? 0xf87171
             : alerts.length > 0
                 ? 0xfbbf24
                 : 0x34d399;
-=======
-            ? 0xF87171
-            : alerts.length > 0
-                ? 0xFBBF24
-                : 0x34D399;
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
 
         let indicator = node.getObjectByName(
             "guardian-indicator"

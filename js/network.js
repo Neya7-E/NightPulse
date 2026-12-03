@@ -97,15 +97,9 @@ export function updateNetwork() {
             device.color.toString(16).padStart(6, "0");
 
         const batteryColor =
-<<<<<<< HEAD
             device.battery < 20 ? "#f87171" :
             device.battery < 50 ? "#fbbf24" :
             "#34d399";
-=======
-            device.battery < 20 ? "#F87171" :
-            device.battery < 50 ? "#FBBF24" :
-            "#34D399";
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
 
         const connected = device.status === "online";
         const alerts = cityState.alerts.filter(
@@ -152,11 +146,7 @@ const alertClass = alerts.some(
 
                     <span class="network-device-status"
                           style="color:${connected
-<<<<<<< HEAD
                               ? "#34d399" : "#f87171"}">
-=======
-                              ? "#34D399" : "#F87171"}">
->>>>>>> 8916ca010f7852681fa3ad8025df57566918b5d6
 
                         ● ${connected
                             ? "En ligne" : "Hors ligne"}
