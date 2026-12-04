@@ -292,3 +292,47 @@ html[data-theme="light"] .city-loader p{color:var(--l-mute)}
 html[data-theme="light"] .city-loader .cl-bar{background:#d5e4dd}
 html[data-theme="light"] .city-loader.failed p{color:var(--l-amber)}
 html[data-theme="light"] .city-loader .cl-arc{stroke:#0f8a5f}
+
+/* ---------- Touches de couleur du thème clair ---------- */
+html[data-theme="light"] body{
+    background:
+        radial-gradient(ellipse 60% 45% at 100% 0%,#d6f2e5 0%,transparent 60%),
+        radial-gradient(ellipse 45% 35% at 40% 0%,#e3f1fb 0%,transparent 65%),
+        radial-gradient(ellipse 50% 40% at 0% 100%,#fdf3e3 0%,transparent 60%),
+        #f4f8f6;
+}
+/* Cartes d'indicateurs : une couleur par thème */
+html[data-theme="light"] .metric-card{position:relative;overflow:hidden}
+html[data-theme="light"] .metric-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;border-radius:10px 10px 0 0}
+html[data-theme="light"] .metric-card:nth-child(1){background:linear-gradient(165deg,#e8faf2 0%,#ffffff 58%)}
+html[data-theme="light"] .metric-card:nth-child(1)::before{background:linear-gradient(90deg,#14b37d,#5fd6a6)}
+html[data-theme="light"] .metric-card:nth-child(2){background:linear-gradient(165deg,#e8f3fc 0%,#ffffff 58%);color:#2f80c4}
+html[data-theme="light"] .metric-card:nth-child(2)::before{background:linear-gradient(90deg,#2f80c4,#6fb3e6)}
+html[data-theme="light"] .metric-card:nth-child(2) h3{color:#1d6aa8}
+html[data-theme="light"] .metric-card:nth-child(3){background:linear-gradient(165deg,#fff6e3 0%,#ffffff 58%);color:#e0a400}
+html[data-theme="light"] .metric-card:nth-child(3)::before{background:linear-gradient(90deg,#f0b400,#f7d26a)}
+html[data-theme="light"] .metric-card:nth-child(3) h3{color:#a86b00}
+html[data-theme="light"] .metric-card:nth-child(4){background:linear-gradient(165deg,#fff0ea 0%,#ffffff 58%);color:#f0703c}
+html[data-theme="light"] .metric-card:nth-child(4)::before{background:linear-gradient(90deg,#f0703c,#f6a37a)}
+html[data-theme="light"] .metric-card:nth-child(4) h3{color:#c2410c}
+
+/* Boutons de scénario : une pastille de couleur chacun */
+html[data-theme="light"] .scenario-btn{position:relative;padding-left:26px}
+html[data-theme="light"] .scenario-btn::before{content:"";position:absolute;left:12px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--sc,#14b37d);box-shadow:0 0 0 3px color-mix(in srgb,var(--sc,#14b37d) 20%,transparent)}
+html[data-theme="light"] #scenario-normal{--sc:#14b37d}
+html[data-theme="light"] #scenario-traffic{--sc:#f08c00}
+html[data-theme="light"] #scenario-pollution{--sc:#8a7a9e}
+html[data-theme="light"] #scenario-blackout{--sc:#475569}
+html[data-theme="light"] #scenario-rain{--sc:#2f80c4}
+html[data-theme="light"] #scenario-leak{--sc:#0aa5c2}
+html[data-theme="light"] #scenario-eco{--sc:#5bb85c}
+html[data-theme="light"] .scenario-btn.active{background:color-mix(in srgb,var(--sc) 12%,#ffffff);border-color:var(--sc);color:#0c1a14;box-shadow:0 0 0 3px color-mix(in srgb,var(--sc) 18%,transparent)}
+
+/* Ville : ciel bleu derrière le cadre */
+html[data-theme="light"] #city-canvas{background:linear-gradient(#8ccbf0,#cfe9f7 55%,#f1f7f2)}
+html[data-theme="light"] .section-header span{background:linear-gradient(90deg,#f1fbf6,#eef6fd)}
+html[data-theme="light"] .scenario-buttons .scenario-btn{padding-left:30px;padding-right:12px}
+html[data-theme="light"] .scenario-buttons .scenario-btn:not(.active){background:#f7faf9;border-color:var(--l-line);color:#26352e;box-shadow:none}
+html[data-theme="light"] .scenario-buttons .scenario-btn:not(.active):hover{background:#ffffff;border-color:color-mix(in srgb,var(--sc) 45%,#dbe7e1)}
+html[data-theme="light"] .scenario-buttons .scenario-btn.active{background:color-mix(in srgb,var(--sc) 16%,#ffffff);border-color:var(--sc);color:#0c1a14;font-weight:600;box-shadow:0 0 0 3px color-mix(in srgb,var(--sc) 22%,transparent),0 6px 16px -8px var(--sc)}
+html[data-theme="light"] .scenario-buttons .scenario-btn::before{left:13px}

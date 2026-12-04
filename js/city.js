@@ -1456,9 +1456,7 @@ const currentAtmosphere = () =>
         document.documentElement.dataset.theme === "light" ? "light" : "dark"
     ];
 
-if (document.documentElement.dataset.theme === "light") {
-    scene.background.copy(atmospheres.light.normal);
-}
+
 
 // Contrôle temporel de la ville
 
@@ -1624,19 +1622,22 @@ const ecoActive = visualScenario === "eco";
 
 directionalLight.color.setHex(
     cityIsDay
-        ? (ecoActive ? 0xeafff2 : 0xfff7ec)
+        ? (ecoActive ? 0xf2fff0 : 0xfff0d9)
         : (ecoActive ? 0x34d399 : 0x29ff98)
 );
 
 ground.material.color.setHex(
     cityIsDay
-        ? (ecoActive ? 0xc2e5cf : 0xd4dfd8)
+        ? (ecoActive ? 0xcde3c4 : 0xdcd6ca)
         : (ecoActive ? 0x164a35 : 0x1e3028)
 );
-scene.background.lerp(
-    ecoActive ? currentAtmosphere().eco : currentAtmosphere().normal,
-    0.06
-);
+
+if (scene.background.isColor) {
+    scene.background.lerp(
+        ecoActive ? atmospheres.dark.eco : atmospheres.dark.normal,
+        0.06
+    );
+}
 
     controls.update();
     // Animation des alertes Guardian
@@ -1865,35 +1866,148 @@ document.addEventListener(
     }
 );
 // ==========================================
-// Ville de jour (thème clair)
-// Façades claires, fenêtres en verre mat sans lumière,
-// lumière blanche, lampadaires éteints. Les capteurs restent lumineux.
+// Ville de jour (thème clair) : une vraie ville colorée
+// Tours de verre au centre, pierre et brique au quartier commercial,
+// façades pastel au quartier résidentiel, toits, asphalte, trottoirs,
+// pelouses, voitures colorées, ciel bleu et soleil chaud.
+// Les capteurs CivNode restent lumineux.
 // ==========================================
 
-
-const DAY_FACADES = {
-    0x1e3028: 0xe9eeeb,
-    0x263b32: 0xdde6e1,
-    0x334940: 0xf4f6f5,
-    0x283630: 0xd6e0db,
-    0x3d5148: 0xcbd8d1
+const DAY = {
+    tower:       [0x9cc4de, 0x86b4d4, 0xb4d2e6, 0xa7c0cf, 0xc6d4dd],
+    commercial:  [0xe6d3ad, 0xd8bd92, 0xf0e4cb, 0xc97b5a, 0xb9664b, 0xe2c7a3],
+    residential: [0xf3c7a1, 0xf6e2b0, 0xcfe4c6, 0xbfd8ea, 0xedbcb3, 0xf6f1e7, 0xdda57f, 0xd9cfe8],
+    roofs: {
+        tower:       [0x6f7c85, 0x7fae6a, 0x5d676e],
+        commercial:  [0x55595d, 0x6a6e72, 0x7fae6a],
+        residential: [0xb35e3d, 0xa65236, 0x6a737a, 0xc0714b]
+    },
+    glass: {
+        tower: [0x2f5d7c, 0x3b6f92, 0x26506d, 0x4a7fa3],
+        other: [0x5a7890, 0x6c8aa0, 0x4c677d, 0x7d97aa, 0xe9eef1]
+    },
+    cars: [0xd23a3a, 0xf4f4f4, 0x1f2328, 0x2f6fd1, 0xb8bec4, 0xf2c230, 0x2e8b57, 0xe0e4e8],
+    asphalt: 0x474c50,
+    pavement: 0xdcd6ca,
+    pavementEco: 0xcde3c4,
+    lawn: 0x7cbf62,
+    leaves: [0x3f9a46, 0x4caf50, 0x5bb85c, 0x37883f],
+    water: 0x5cb8e8
 };
-
-const DAY_GROUND = {
-    0x0f1814: 0x97a39d, // routes : asphalte
-    0x123e30: 0xa9dcbb  // parcs : pelouse
-};
-
-const DAY_GLASS = [0x9fb5c0, 0xb6c7cf, 0x8ea6b3, 0xc5d4db, 0xa9bcc6];
 
 const tmpColor = new THREE.Color();
 
+// Hasard stable par position (chaque bâtiment garde ses couleurs)
+function seeded(x, z, salt = 0) {
+    const s = Math.sin(x * 12.9898 + z * 78.233 + salt * 37.719) * 43758.5453;
+    return s - Math.floor(s);
+}
+
+const pick = (list, r) => list[Math.floor(r * list.length) % list.length];
+
+function districtOf(building) {
+    const { x, z } = building.position;
+    if (building.name === "CivCore" || (Math.abs(x) <= 5 && Math.abs(z) <= 5)) return "tower";
+    if (x > 10) return "commercial";
+    return "residential";
+}
+
 function rememberMaterial(material) {
-    if (material.userData.nightColor !== undefined) return;
-    material.userData.nightColor = material.color.getHex();
-    material.userData.nightEmissive = material.emissiveIntensity;
-    material.userData.nightMetalness = material.metalness;
-    material.userData.nightRoughness = material.roughness;
+    if (material.userData.night) return;
+    material.userData.night = {
+        color: material.color.getHex(),
+        emissive: material.emissiveIntensity,
+        metalness: material.metalness,
+        roughness: material.roughness
+    };
+}
+
+function restoreMaterial(material) {
+    const n = material.userData.night;
+    if (!n) return;
+    material.color.setHex(n.color);
+    if (n.emissive !== undefined) material.emissiveIntensity = n.emissive;
+    if (n.metalness !== undefined) material.metalness = n.metalness;
+    if (n.roughness !== undefined) material.roughness = n.roughness;
+}
+
+// Ciel bleu en dégradé
+const skyTexture = (() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 4;
+    canvas.height = 256;
+    const ctx = canvas.getContext("2d");
+    const g = ctx.createLinearGradient(0, 0, 0, 256);
+    g.addColorStop(0, "#8ccbf0");
+    g.addColorStop(0.55, "#cfe9f7");
+    g.addColorStop(1, "#f1f7f2");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 4, 256);
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    return texture;
+})();
+
+const nightBackground = scene.background;
+const dayFog = new THREE.Fog(0xdcecf4, 120, 260);
+
+// Lumière du ciel (uniquement de jour)
+const skyLight = new THREE.HemisphereLight(0xcfe8ff, 0xd8ccb2, 0.9);
+skyLight.visible = false;
+scene.add(skyLight);
+
+function dressBuilding(building, day) {
+    const m = building.material;
+    rememberMaterial(m);
+    const district = districtOf(building);
+    const { x, z } = building.position;
+    const { width, height, depth } = building.geometry.parameters;
+
+    if (day) {
+        m.color.setHex(pick(DAY[district], seeded(x, z, 1)));
+        m.emissiveIntensity = 0;
+        m.metalness = district === "tower" ? 0.35 : 0.02;
+        m.roughness = district === "tower" ? 0.35 : 0.85;
+    } else {
+        restoreMaterial(m);
+    }
+
+    // Contours : très discrets de jour
+    building.children.forEach(child => {
+        if (child.isLineSegments) {
+            child.material.color.setHex(day ? 0x3b4a44 : 0x29ff98);
+            child.material.opacity = day ? 0.12 : 0.45;
+        }
+    });
+
+    // Toit
+    if (!building.userData.roof) {
+        const roof = new THREE.Mesh(
+            new THREE.BoxGeometry(width * 1.04, 0.22, depth * 1.04),
+            new THREE.MeshStandardMaterial({ roughness: 0.9 })
+        );
+        roof.position.y = height / 2 + 0.11;
+        building.add(roof);
+        building.userData.roof = roof;
+    }
+    const roof = building.userData.roof;
+    roof.visible = day;
+    if (day) roof.material.color.setHex(pick(DAY.roofs[district], seeded(x, z, 2)));
+
+    // Fenêtres : verre sans lumière
+    const windows = building.userData.windows;
+    if (windows?.instanceColor) {
+        windows.userData.nightColors ??= windows.instanceColor.array.slice();
+        if (day) {
+            const glass = district === "tower" ? DAY.glass.tower : DAY.glass.other;
+            for (let i = 0; i < windows.count; i++) {
+                windows.setColorAt(i, tmpColor.setHex(pick(glass, seeded(x + i, z, 3))));
+            }
+        } else {
+            windows.instanceColor.array.set(windows.userData.nightColors);
+        }
+        windows.instanceColor.needsUpdate = true;
+    }
 }
 
 function applyCityTheme() {
@@ -1903,73 +2017,81 @@ function applyCityTheme() {
 
     scene.traverse(object => {
 
-        // Bâtiments
         if (object.userData.windows && object.material) {
-
-            const m = object.material;
-            rememberMaterial(m);
-
-            if (day) {
-                m.color.setHex(DAY_FACADES[m.userData.nightColor] ?? 0xe4ebe7);
-                m.emissiveIntensity = 0;
-                m.metalness = 0.05;
-                m.roughness = 0.85;
-            } else {
-                m.color.setHex(m.userData.nightColor);
-                m.emissiveIntensity = m.userData.nightEmissive;
-                m.metalness = m.userData.nightMetalness;
-                m.roughness = m.userData.nightRoughness;
-            }
-
-            object.children.forEach(child => {
-                if (child.isLineSegments) {
-                    child.material.color.setHex(day ? 0x8a9b93 : 0x29ff98);
-                    child.material.opacity = day ? 0.3 : 0.45;
-                }
-            });
-
-            const windows = object.userData.windows;
-            if (windows.instanceColor) {
-                windows.userData.nightColors ??=
-                    windows.instanceColor.array.slice();
-                if (day) {
-                    for (let i = 0; i < windows.count; i++) {
-                        windows.setColorAt(
-                            i,
-                            tmpColor.setHex(DAY_GLASS[(i * 7 + 3) % DAY_GLASS.length])
-                        );
-                    }
-                } else {
-                    windows.instanceColor.array.set(windows.userData.nightColors);
-                }
-                windows.instanceColor.needsUpdate = true;
-            }
+            dressBuilding(object, day);
             return;
         }
 
-        // Routes et parcs
-        if (object.isMesh && object.material?.isMeshStandardMaterial) {
-            const m = object.material;
-            const night = m.userData.nightColor ?? m.color.getHex();
-            if (DAY_GROUND[night] !== undefined) {
-                rememberMaterial(m);
-                m.color.setHex(day ? DAY_GROUND[night] : m.userData.nightColor);
+        if (!object.isMesh || !object.material) return;
+        const m = object.material;
+        const night = m.userData.night?.color ?? m.color?.getHex();
+
+        // Routes : asphalte
+        if (m.isMeshStandardMaterial && night === 0x0f1814) {
+            rememberMaterial(m);
+            if (day) m.color.setHex(DAY.asphalt); else restoreMaterial(m);
+        }
+
+        // Parcs : pelouse
+        if (m.isMeshStandardMaterial && night === 0x123e30) {
+            rememberMaterial(m);
+            if (day) m.color.setHex(DAY.lawn); else restoreMaterial(m);
+        }
+
+        // Arbres : feuillage naturel
+        if (m.isMeshStandardMaterial && night === 0x169b62) {
+            rememberMaterial(m);
+            if (day) {
+                const p = object.getWorldPosition(new THREE.Vector3());
+                m.color.setHex(pick(DAY.leaves, seeded(p.x, p.z, 4)));
+                m.emissiveIntensity = 0;
+            } else {
+                restoreMaterial(m);
             }
+        }
+
+        // Fontaines : eau bleue
+        if (m.isMeshBasicMaterial && night === 0x29ff98 &&
+            object.geometry?.parameters?.radiusTop === 0.45) {
+            rememberMaterial(m);
+            if (day) m.color.setHex(DAY.water); else restoreMaterial(m);
         }
     });
 
+    // Marquages et passages piétons
     markingMaterial.color.setHex(day ? 0xffffff : 0xa2ada8);
+    crossingMaterial.color.setHex(day ? 0xffffff : 0xd1d9d6);
+
+    // Voitures colorées
+    if (!carBodies.userData.dayReady) {
+        for (let i = 0; i < MAX_VEHICLES; i++) carBodies.setColorAt(i, tmpColor.setHex(0xffffff));
+        carBodies.userData.dayReady = true;
+        carBodies.material.needsUpdate = true;
+    }
+    carBody.material.color.setHex(day ? 0xffffff : 0x29ff98);
+    carRoof.material.color.setHex(day ? 0x2a3138 : 0xa2ada8);
+    for (let i = 0; i < MAX_VEHICLES; i++) {
+        carBodies.setColorAt(i, tmpColor.setHex(day ? pick(DAY.cars, seeded(i, 7, 5)) : 0xffffff));
+    }
+    carBodies.instanceColor.needsUpdate = true;
+
+    // Ciel, brume et lumière
+    scene.background = day ? skyTexture : nightBackground;
+    scene.fog = day ? dayFog : null;
+    skyLight.visible = day;
+    ambientLight.intensity = day ? 0.55 : 1.5;
+    directionalLight.intensity = day ? 2.6 : 3;
+    directionalLight.position.set(day ? 22 : 10, day ? 34 : 20, day ? 6 : 10);
+
     rainMaterial.color.setHex(day ? 0x3f7fa6 : 0x93ffcb);
     rainMaterial.opacity = day ? 0.55 : 0.65;
-    ambientLight.intensity = day ? 0.95 : 1.5;
-    directionalLight.intensity = day ? 2.2 : 3;
-    directionalLight.position.set(day ? 18 : 10, day ? 30 : 20, day ? 8 : 10);
 
     updateBlackout();
 }
 
 document.addEventListener("civora-theme-change", applyCityTheme);
 applyCityTheme();
+
 
 function applyNightPulseSettings() {
 
