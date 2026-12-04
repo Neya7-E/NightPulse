@@ -19,7 +19,14 @@ const labels = {
 
     waterLeak: ["Fuite d'eau", ""],
     vibration: ["Vibration", ""],
-    waterPressure: ["Pression", "bar"]
+    waterPressure: ["Pression", "bar"],
+
+    waterTemp: ["Température de l'eau", "°C"],
+    swell: ["Houle", "m"],
+    surfers: ["Surfeurs à l'eau", ""],
+    ecoli: ["E. coli", "UFC/100 mL"],
+    enterococci: ["Entérocoques", "UFC/100 mL"],
+    hydrocarbons: ["Hydrocarbures", ""]
 
 };
 

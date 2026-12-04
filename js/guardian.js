@@ -28,6 +28,15 @@ const recommendations = {
     "Pression d'eau insuffisante":
         "Vérifier la pression du réseau hydraulique.",
 
+    "Pollution bactériologique":
+        "Baignade et surf déconseillés : drapeau rouge, alerte aux surfeurs et données envoyées à Surfrider.",
+
+    "Pollution chimique":
+        "Interdire l'accès à l'eau, prévenir la mairie et transmettre le relevé à Surfrider.",
+
+    "Houle dangereuse":
+        "Réserver le spot aux surfeurs confirmés et prévenir les sauveteurs.",
+
     "Capteur hors ligne":
         "Vérifier la connexion du capteur.",
 

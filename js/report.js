@@ -22,7 +22,8 @@ const typeNames = {
     energy: "Énergie",
     security: "Sécurité",
     safety: "Sécurité",
-    infrastructure: "Infrastructure"
+    infrastructure: "Infrastructure",
+    coastal: "Littoral"
 };
 
 const locale = () => (document.documentElement.lang === "en" ? "en-GB" : "fr-FR");

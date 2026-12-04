@@ -42,6 +42,10 @@ export function activateScenario(scenario) {
         d => d.type === "infrastructure"
     );
 
+    const coastal = devices.filter(
+        d => d.type === "coastal"
+    );
+
     switch (scenario) {
 
         case "traffic":
@@ -81,6 +85,12 @@ export function activateScenario(scenario) {
 
             mobility.forEach(d => {
                 d.data.averageSpeed = 15;
+            });
+
+            // Ruissellement : les eaux de pluie entraînent les bactéries vers la mer
+            coastal.forEach(d => {
+                d.data.ecoli = 780;
+                d.data.enterococci = 260;
             });
 
             break;

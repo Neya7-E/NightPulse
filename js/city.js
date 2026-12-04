@@ -355,6 +355,28 @@ ground.rotation.x = -Math.PI / 2;
 
 scene.add(ground);
 
+// Littoral : plage de sable et océan au sud de la ville (spots de surf)
+const COAST = {
+    sand: { night: 0x2c2a20, day: 0xe9d7a6 },
+    sea: { night: 0x0b2a3c, day: 0x3d9fd6 }
+};
+
+const sand = new THREE.Mesh(
+    new THREE.PlaneGeometry(200, 8),
+    new THREE.MeshStandardMaterial({ color: COAST.sand.night, roughness: 1 })
+);
+sand.rotation.x = -Math.PI / 2;
+sand.position.set(0, -0.01, 34);
+scene.add(sand);
+
+const sea = new THREE.Mesh(
+    new THREE.PlaneGeometry(600, 400),
+    new THREE.MeshStandardMaterial({ color: COAST.sea.night, roughness: 0.35, metalness: 0.15 })
+);
+sea.rotation.x = -Math.PI / 2;
+sea.position.set(0, -0.06, 238);
+scene.add(sea);
+
 // Générateur de routes
 
 function createRoad(x, z, width, length) {
@@ -829,6 +851,16 @@ devices.forEach(device => {
 
     const node = createPulseNode(device);
 
+    // Bouée flottante sous les capteurs CivNode Océan
+    if (device.type === "coastal") {
+        const buoy = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.45, 0.55, 0.5, 20),
+            new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.6 })
+        );
+        buoy.position.y = 0.05;
+        node.add(buoy);
+    }
+
     pulseNodes.push(node);
 
 });
@@ -854,7 +886,14 @@ const measurementLabels = {
 
     waterLeak: ["Fuite d'eau", ""],
     vibration: ["Vibration", ""],
-    waterPressure: ["Pression d'eau", "bar"]
+    waterPressure: ["Pression d'eau", "bar"],
+
+    waterTemp: ["Température de l'eau", "°C"],
+    swell: ["Houle", "m"],
+    surfers: ["Surfeurs à l'eau", ""],
+    ecoli: ["E. coli", "UFC/100 mL"],
+    enterococci: ["Entérocoques", "UFC/100 mL"],
+    hydrocarbons: ["Hydrocarbures", ""]
 
 };
 
@@ -2057,6 +2096,10 @@ function applyCityTheme() {
             if (day) m.color.setHex(DAY.water); else restoreMaterial(m);
         }
     });
+
+    // Plage et océan
+    sand.material.color.setHex(day ? COAST.sand.day : COAST.sand.night);
+    sea.material.color.setHex(day ? COAST.sea.day : COAST.sea.night);
 
     // Marquages et passages piétons
     markingMaterial.color.setHex(day ? 0xffffff : 0xa2ada8);

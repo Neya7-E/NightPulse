@@ -175,6 +175,29 @@ export function analyzeCity() {
 
                 break;
 
+            case "coastal":
+
+                // Seuils : E. coli > 500 UFC/100 mL ou entérocoques > 200 UFC/100 mL
+                if (data.ecoli > 500 || data.enterococci > 200) {
+                    addAlert(device,
+                        "Pollution bactériologique",
+                        "critical");
+                }
+
+                if (data.hydrocarbons) {
+                    addAlert(device,
+                        "Pollution chimique",
+                        "critical");
+                }
+
+                if (data.swell > 3) {
+                    addAlert(device,
+                        "Houle dangereuse",
+                        "warning");
+                }
+
+                break;
+
             case "infrastructure":
 
                 if (data.waterLeak) {

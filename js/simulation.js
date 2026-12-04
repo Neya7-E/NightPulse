@@ -239,6 +239,42 @@ export function updateDevices() {
                 break;
             }
 
+            case "coastal": {
+
+                // Houle et marée : lentes oscillations propres à chaque spot
+                const t = (Date.now() - simulationStart) / 1000;
+                const phase = sensorOffset(device.id, Math.PI);
+                const swellTarget = base.swell + Math.sin(t / 40 + phase) * 0.5;
+                data.swell = smooth(data.swell, swellTarget + noise(0.05), 0.2, 0.2, 5);
+
+                data.waterTemp = smooth(
+                    data.waterTemp,
+                    base.waterTemp + dailyCycle * 0.6 + noise(0.05),
+                    0.15, 5, 30
+                );
+
+                // Plus de surfeurs en journée et quand les vagues sont bonnes
+                const daylight = hour >= 7 && hour <= 19 ? 1 : 0.1;
+                const surfTarget = base.surfers * daylight * (0.6 + data.swell / 2);
+                data.surfers = Math.round(clamp(
+                    data.surfers + (surfTarget - data.surfers) * 0.3 + noise(1), 0, 60
+                ));
+
+                // Bactéries : varient avec la fréquentation et les rejets
+                data.ecoli = Math.round(smooth(
+                    data.ecoli,
+                    base.ecoli * (1 + peak * 0.4) + noise(8),
+                    0.2, 0, 5000
+                ));
+                data.enterococci = Math.round(smooth(
+                    data.enterococci,
+                    base.enterococci * (1 + peak * 0.4) + noise(4),
+                    0.2, 0, 2000
+                ));
+
+                break;
+            }
+
             case "infrastructure": {
 
                 data.waterPressure = smooth(
@@ -295,6 +331,12 @@ export function simulateThreshold(deviceId) {
         infrastructure: {
             waterPressure: 1.2,
             waterLeak: true
+        },
+
+        coastal: {
+            ecoli: 1250,
+            enterococci: 420,
+            hydrocarbons: true
         }
 
     };
