@@ -1436,8 +1436,26 @@ scene.add(waterLeak);
 
 // Ambiance écologique
 
-const normalAtmosphere = new THREE.Color(0x0b110e);
-const ecoAtmosphere = new THREE.Color(0x08251f);
+// Fond de la ville selon le thème : nuit (sombre) ou maquette sur table claire
+const atmospheres = {
+    dark: {
+        normal: new THREE.Color(0x0b110e),
+        eco: new THREE.Color(0x08251f)
+    },
+    light: {
+        normal: new THREE.Color(0xe7f1ec),
+        eco: new THREE.Color(0xd6efe2)
+    }
+};
+
+const currentAtmosphere = () =>
+    atmospheres[
+        document.documentElement.dataset.theme === "light" ? "light" : "dark"
+    ];
+
+if (document.documentElement.dataset.theme === "light") {
+    scene.background.copy(atmospheres.light.normal);
+}
 
 // Contrôle temporel de la ville
 
@@ -1609,8 +1627,8 @@ ground.material.color.setHex(
     ecoActive ? 0x164a35 : 0x1e3028
 );
 scene.background.lerp(
-    ecoActive ? ecoAtmosphere : normalAtmosphere,
-    0.03
+    ecoActive ? currentAtmosphere().eco : currentAtmosphere().normal,
+    0.06
 );
 
     controls.update();
