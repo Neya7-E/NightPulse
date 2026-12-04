@@ -218,32 +218,99 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
     });
 }
 
-// Thème clair / sombre
+// Thème, comme sur un téléphone :
+// « Automatique » suit l'heure (clair 7 h – 19 h, sombre la nuit).
+// Choisir Clair ou Sombre, ou toucher le bouton de l'en-tête, désactive l'automatique.
+const THEME_KEY = "civora-theme";
+const DAY_START = 7;
+const DAY_END = 19;
 const themeToggle = document.querySelector(".theme-toggle");
+const themeAuto = document.getElementById("setting-theme-auto");
+const themeCards = document.querySelectorAll("[data-theme-choice]");
 
-function syncThemeButton() {
-    const light = document.documentElement.dataset.theme === "light";
-    const label = light ? "Activer le thème sombre" : "Activer le thème clair";
-    themeToggle.setAttribute("aria-label", window.civoraT ? window.civoraT(label) : label);
-    themeToggle.setAttribute("aria-pressed", String(light));
-    document.querySelector('meta[name="theme-color"]')
-        ?.setAttribute("content", light ? "#f3f7f5" : "#0c1310");
+function getThemePref() {
+    try {
+        const value = localStorage.getItem(THEME_KEY);
+        return ["auto", "light", "dark"].includes(value) ? value : "auto";
+    } catch { return "auto"; }
 }
 
-if (themeToggle) {
-    syncThemeButton();
-    themeToggle.addEventListener("click", () => {
-        const root = document.documentElement;
-        root.classList.add("theme-anim");
-        const light = root.dataset.theme !== "light";
-        if (light) root.dataset.theme = "light";
+function isDaytime(date = new Date()) {
+    const hour = date.getHours();
+    return hour >= DAY_START && hour < DAY_END;
+}
+
+const resolveTheme = pref =>
+    pref === "auto" ? (isDaytime() ? "light" : "dark") : pref;
+
+const tr = text => (window.civoraT ? window.civoraT(text) : text);
+
+function syncThemeUI() {
+    const pref = getThemePref();
+    const shown = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+    if (themeToggle) {
+        themeToggle.dataset.pref = shown;
+        themeToggle.classList.toggle("is-auto", pref === "auto");
+        const label = pref === "auto"
+            ? "Thème : automatique (selon l'heure)"
+            : (shown === "light" ? "Thème : clair" : "Thème : sombre");
+        themeToggle.setAttribute("aria-label", tr(label));
+        themeToggle.title = tr(label);
+    }
+    if (themeAuto) themeAuto.checked = pref === "auto";
+    themeCards.forEach(card => {
+        card.setAttribute("aria-checked", String(card.dataset.themeChoice === shown));
+    });
+    document.querySelector('meta[name="theme-color"]')
+        ?.setAttribute("content", shown === "light" ? "#f3f7f5" : "#0c1310");
+}
+
+function applyTheme(animate = true) {
+    const root = document.documentElement;
+    const wantLight = resolveTheme(getThemePref()) === "light";
+    if (wantLight !== (root.dataset.theme === "light")) {
+        if (animate) root.classList.add("theme-anim");
+        if (wantLight) root.dataset.theme = "light";
         else delete root.dataset.theme;
-        try { localStorage.setItem("civora-theme", light ? "light" : "dark"); } catch { /* rien */ }
-        syncThemeButton();
         document.dispatchEvent(new Event("civora-theme-change"));
         setTimeout(() => root.classList.remove("theme-anim"), 400);
-    });
+    }
+    syncThemeUI();
 }
+
+function setThemePref(pref) {
+    try { localStorage.setItem(THEME_KEY, pref); } catch { /* rien */ }
+    applyTheme(true);
+}
+
+// Bouton de l'en-tête : bascule clair / sombre (désactive l'automatique)
+themeToggle?.addEventListener("click", () => {
+    const shown = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+    setThemePref(shown === "light" ? "dark" : "light");
+});
+
+// Paramètres : cartes Clair / Sombre
+themeCards.forEach(card =>
+    card.addEventListener("click", () => setThemePref(card.dataset.themeChoice))
+);
+
+// Paramètres : interrupteur Automatique
+themeAuto?.addEventListener("change", () => {
+    if (themeAuto.checked) {
+        setThemePref("auto");
+    } else {
+        // On garde le thème affiché, comme sur un téléphone
+        setThemePref(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+    }
+});
+
+// En mode automatique, le site passe au jour ou à la nuit tout seul
+setInterval(() => applyTheme(true), 60 * 1000);
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) applyTheme(true);
+});
+
+applyTheme(false);
 
 // Langue FR / EN (le changement recharge la page ; la mémoire est conservée)
 document.querySelectorAll(".lang-switch button").forEach(button => {

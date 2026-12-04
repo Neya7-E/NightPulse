@@ -17,9 +17,42 @@ html[data-theme="light"] .logo-day{display:block!important}
 .theme-toggle{width:38px;height:38px;display:grid;place-items:center;padding:0;border:1px solid #2f5544;border-radius:10px;background:#0f1a15;color:#cfeee0;cursor:pointer;transition:background .2s,transform .2s}
 .theme-toggle:hover{background:#173c2d}
 .theme-toggle:active{transform:scale(.94)}
-.theme-toggle .ic-moon{display:none}
-html[data-theme="light"] .theme-toggle .ic-sun{display:none}
-html[data-theme="light"] .theme-toggle .ic-moon{display:block}
+.theme-toggle svg{display:none}
+.theme-toggle[data-pref="light"] .ic-sun,
+.theme-toggle[data-pref="dark"] .ic-moon{display:block}
+.theme-toggle{position:relative}
+.theme-toggle.is-auto::after{content:"A";position:absolute;right:-5px;bottom:-5px;min-width:16px;height:16px;padding:0 3px;border-radius:99px;background:#38e8a5;color:#04120b;font:800 9px/16px Inter,sans-serif;text-align:center;box-shadow:0 0 0 2px #0c1310}
+html[data-theme="light"] .theme-toggle.is-auto::after{background:#0f8a5f;color:#fff;box-shadow:0 0 0 2px #fff}
+
+/* Paramètres : Apparence (comme sur un téléphone) */
+.setting-appearance{flex-wrap:wrap;gap:14px}
+.appearance-choices{display:flex;gap:12px}
+.appearance-card{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 10px 8px;border:2px solid transparent;border-radius:14px;background:transparent;color:#c2d0c9;font:600 13px Inter,sans-serif;cursor:pointer}
+.appearance-card[aria-checked="true"]{border-color:#38e8a5;color:#9cffd0}
+.appearance-preview{width:74px;height:52px;border-radius:9px;padding:7px;display:grid;grid-template-columns:1fr 2fr;gap:5px;box-shadow:0 2px 6px #0005}
+.appearance-preview i{display:block;border-radius:3px}
+.appearance-preview i:first-child{grid-row:span 2}
+.appearance-preview.light{background:#f4f8f6;border:1px solid #dbe7e1}
+.appearance-preview.light i:first-child{background:#ffffff;border:1px solid #dbe7e1}
+.appearance-preview.light i:nth-child(2){background:#14b37d}
+.appearance-preview.light i:nth-child(3){background:#9ccbe9}
+.appearance-preview.dark{background:#0c1310;border:1px solid #2b4036}
+.appearance-preview.dark i:first-child{background:#17221e}
+.appearance-preview.dark i:nth-child(2){background:#38e8a5}
+.appearance-preview.dark i:nth-child(3){background:#263b32}
+html[data-theme="light"] .appearance-card{color:#26352e}
+html[data-theme="light"] .appearance-card[aria-checked="true"]{border-color:#0f8a5f;color:#0b6e4b;background:#ffffff}
+
+/* Interrupteur (style téléphone) */
+.switch{position:relative;display:inline-flex;flex:none;cursor:pointer}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.switch-track{width:50px;height:30px;border-radius:99px;background:#2b4036;transition:background .2s;position:relative}
+.switch-thumb{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 5px #0006;transition:transform .2s}
+.switch input:checked + .switch-track{background:#14b37d}
+.switch input:checked + .switch-track .switch-thumb{transform:translateX(20px)}
+.switch input:focus-visible + .switch-track{outline:2px solid #38e8a5;outline-offset:2px}
+html[data-theme="light"] .switch-track{background:#cfdcd5}
+html[data-theme="light"] .switch input:checked + .switch-track{background:#0f8a5f}
 @media(max-width:768px){.topbar{flex-wrap:wrap}.topbar-actions{width:100%;justify-content:flex-start}}
 
 /* Recherche du réseau (communs aux deux thèmes) */
