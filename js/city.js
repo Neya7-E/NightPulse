@@ -44,6 +44,9 @@ const scene = new THREE.Scene();
 
 scene.background = new THREE.Color(0x0b110e);
 
+// Ville de jour (thème clair) : voir applyCityTheme() plus bas
+let cityIsDay = document.documentElement.dataset.theme === "light";
+
 
 // Création de la caméra
 const camera = new THREE.PerspectiveCamera(
@@ -1369,9 +1372,9 @@ function updateBlackout() {
             streetBulbs.setColorAt(
                 index++,
                 new THREE.Color(
-                    blackout && affected
-                    ? 0x0b110e
-                    : 0xffffff
+                    cityIsDay
+                        ? (blackout && affected ? 0x8d9893 : 0xc3ccc7)
+                        : (blackout && affected ? 0x0b110e : 0xffffff)
                 )
             );
         }
@@ -1620,11 +1623,15 @@ const ecoActive = visualScenario === "eco";
 
 
 directionalLight.color.setHex(
-    ecoActive ? 0x34d399 : 0x29ff98
+    cityIsDay
+        ? (ecoActive ? 0xeafff2 : 0xfff7ec)
+        : (ecoActive ? 0x34d399 : 0x29ff98)
 );
 
 ground.material.color.setHex(
-    ecoActive ? 0x164a35 : 0x1e3028
+    cityIsDay
+        ? (ecoActive ? 0xc2e5cf : 0xd4dfd8)
+        : (ecoActive ? 0x164a35 : 0x1e3028)
 );
 scene.background.lerp(
     ecoActive ? currentAtmosphere().eco : currentAtmosphere().normal,
@@ -1857,6 +1864,113 @@ document.addEventListener(
 
     }
 );
+// ==========================================
+// Ville de jour (thème clair)
+// Façades claires, fenêtres en verre mat sans lumière,
+// lumière blanche, lampadaires éteints. Les capteurs restent lumineux.
+// ==========================================
+
+
+const DAY_FACADES = {
+    0x1e3028: 0xe9eeeb,
+    0x263b32: 0xdde6e1,
+    0x334940: 0xf4f6f5,
+    0x283630: 0xd6e0db,
+    0x3d5148: 0xcbd8d1
+};
+
+const DAY_GROUND = {
+    0x0f1814: 0x97a39d, // routes : asphalte
+    0x123e30: 0xa9dcbb  // parcs : pelouse
+};
+
+const DAY_GLASS = [0x9fb5c0, 0xb6c7cf, 0x8ea6b3, 0xc5d4db, 0xa9bcc6];
+
+const tmpColor = new THREE.Color();
+
+function rememberMaterial(material) {
+    if (material.userData.nightColor !== undefined) return;
+    material.userData.nightColor = material.color.getHex();
+    material.userData.nightEmissive = material.emissiveIntensity;
+    material.userData.nightMetalness = material.metalness;
+    material.userData.nightRoughness = material.roughness;
+}
+
+function applyCityTheme() {
+
+    const day = document.documentElement.dataset.theme === "light";
+    cityIsDay = day;
+
+    scene.traverse(object => {
+
+        // Bâtiments
+        if (object.userData.windows && object.material) {
+
+            const m = object.material;
+            rememberMaterial(m);
+
+            if (day) {
+                m.color.setHex(DAY_FACADES[m.userData.nightColor] ?? 0xe4ebe7);
+                m.emissiveIntensity = 0;
+                m.metalness = 0.05;
+                m.roughness = 0.85;
+            } else {
+                m.color.setHex(m.userData.nightColor);
+                m.emissiveIntensity = m.userData.nightEmissive;
+                m.metalness = m.userData.nightMetalness;
+                m.roughness = m.userData.nightRoughness;
+            }
+
+            object.children.forEach(child => {
+                if (child.isLineSegments) {
+                    child.material.color.setHex(day ? 0x8a9b93 : 0x29ff98);
+                    child.material.opacity = day ? 0.3 : 0.45;
+                }
+            });
+
+            const windows = object.userData.windows;
+            if (windows.instanceColor) {
+                windows.userData.nightColors ??=
+                    windows.instanceColor.array.slice();
+                if (day) {
+                    for (let i = 0; i < windows.count; i++) {
+                        windows.setColorAt(
+                            i,
+                            tmpColor.setHex(DAY_GLASS[(i * 7 + 3) % DAY_GLASS.length])
+                        );
+                    }
+                } else {
+                    windows.instanceColor.array.set(windows.userData.nightColors);
+                }
+                windows.instanceColor.needsUpdate = true;
+            }
+            return;
+        }
+
+        // Routes et parcs
+        if (object.isMesh && object.material?.isMeshStandardMaterial) {
+            const m = object.material;
+            const night = m.userData.nightColor ?? m.color.getHex();
+            if (DAY_GROUND[night] !== undefined) {
+                rememberMaterial(m);
+                m.color.setHex(day ? DAY_GROUND[night] : m.userData.nightColor);
+            }
+        }
+    });
+
+    markingMaterial.color.setHex(day ? 0xffffff : 0xa2ada8);
+    rainMaterial.color.setHex(day ? 0x3f7fa6 : 0x93ffcb);
+    rainMaterial.opacity = day ? 0.55 : 0.65;
+    ambientLight.intensity = day ? 0.95 : 1.5;
+    directionalLight.intensity = day ? 2.2 : 3;
+    directionalLight.position.set(day ? 18 : 10, day ? 30 : 20, day ? 8 : 10);
+
+    updateBlackout();
+}
+
+document.addEventListener("civora-theme-change", applyCityTheme);
+applyCityTheme();
+
 function applyNightPulseSettings() {
 
     const ratios = {
