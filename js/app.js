@@ -217,3 +217,41 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
         navigator.serviceWorker.register("/sw.js").catch(() => {});
     });
 }
+
+// Thème clair / sombre
+const themeToggle = document.querySelector(".theme-toggle");
+
+function syncThemeButton() {
+    const light = document.documentElement.dataset.theme === "light";
+    const label = light ? "Activer le thème sombre" : "Activer le thème clair";
+    themeToggle.setAttribute("aria-label", window.civoraT ? window.civoraT(label) : label);
+    themeToggle.setAttribute("aria-pressed", String(light));
+    document.querySelector('meta[name="theme-color"]')
+        ?.setAttribute("content", light ? "#f3f7f5" : "#0c1310");
+}
+
+if (themeToggle) {
+    syncThemeButton();
+    themeToggle.addEventListener("click", () => {
+        const root = document.documentElement;
+        root.classList.add("theme-anim");
+        const light = root.dataset.theme !== "light";
+        if (light) root.dataset.theme = "light";
+        else delete root.dataset.theme;
+        try { localStorage.setItem("civora-theme", light ? "light" : "dark"); } catch { /* rien */ }
+        syncThemeButton();
+        document.dispatchEvent(new Event("civora-theme-change"));
+        setTimeout(() => root.classList.remove("theme-anim"), 400);
+    });
+}
+
+// Langue FR / EN (le changement recharge la page ; la mémoire est conservée)
+document.querySelectorAll(".lang-switch button").forEach(button => {
+    const current = document.documentElement.lang === "en" ? "en" : "fr";
+    button.setAttribute("aria-pressed", String(button.dataset.lang === current));
+    button.addEventListener("click", () => {
+        if (button.dataset.lang === current) return;
+        try { localStorage.setItem("civora-lang", button.dataset.lang); } catch { /* rien */ }
+        location.reload();
+    });
+});

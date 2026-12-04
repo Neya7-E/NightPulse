@@ -25,6 +25,8 @@ const typeNames = {
     infrastructure: "Infrastructure"
 };
 
+const locale = () => (document.documentElement.lang === "en" ? "en-GB" : "fr-FR");
+
 function el(tag, className, text) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -81,13 +83,13 @@ function buildReport() {
 
     const head = el("header", "rp-head");
     const logo = el("img");
-    logo.src = "civora-logo-light.svg?v=11";
+    logo.src = "civora-logo-light.svg";
     logo.alt = "Civora";
     const meta = el("div", "rp-meta");
     meta.append(
         el("strong", "", "Rapport d'état de la ville"),
-        el("span", "", now.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) +
-            " · " + now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }))
+        el("span", "", now.toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "long", year: "numeric" }) +
+            " · " + now.toLocaleTimeString(locale(), { hour: "2-digit", minute: "2-digit" }))
     );
     head.append(logo, meta);
     root.append(head);
@@ -173,7 +175,7 @@ export function exportReport() {
 
     const title = document.title;
     const day = new Date();
-    document.title = `Rapport Civora ${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, "0")}-${String(day.getDate()).padStart(2, "0")}`;
+    document.title = (document.documentElement.lang === "en" ? "Civora report " : "Rapport Civora ") + `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, "0")}-${String(day.getDate()).padStart(2, "0")}`;
 
     const img = holder.querySelector("img");
     const print = () => {

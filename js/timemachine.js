@@ -1,3 +1,4 @@
+import { chartColors, t, tone } from './chartTheme.js';
 import { cityHistory, restoredSession, clearSavedHistory } from './history.js';
 
 // Bandeau « session restaurée »
@@ -190,23 +191,26 @@ function updateHistoryChart() {
                 labels: [],
                 datasets: [
                     {
-                        label: "Santé urbaine",
+                        label: t("Santé urbaine"),
                         data: [],
-                        borderColor: "#9cfacd",
+                        baseColor: "#9cfacd",
+                        borderColor: tone("#9cfacd"),
                         tension: 0.4,
                         pointRadius: 2
                     },
                     {
-                        label: "Qualité de l'air",
+                        label: t("Qualité de l'air"),
                         data: [],
-                        borderColor: "#34d399",
+                        baseColor: "#34d399",
+                        borderColor: tone("#34d399"),
                         tension: 0.4,
                         pointRadius: 2
                     },
                     {
-                        label: "Trafic",
+                        label: t("Trafic"),
                         data: [],
-                        borderColor: "#29ff98",
+                        baseColor: "#29ff98",
+                        borderColor: tone("#29ff98"),
                         tension: 0.4,
                         pointRadius: 2
                     }
@@ -220,7 +224,7 @@ function updateHistoryChart() {
                 plugins: {
                     legend: {
                         labels: {
-                            color: "#dce6f2"
+                            color: chartColors().text
                         }
                     }
                 },
@@ -230,15 +234,15 @@ function updateHistoryChart() {
                         min: 0,
                         max: 100,
                         ticks: {
-                            color: "#a2ada8"
+                            color: chartColors().muted
                         },
                         grid: {
-                            color: "#2d4239"
+                            color: chartColors().grid
                         }
                     },
                     x: {
                         ticks: {
-                            color: "#a2ada8",
+                            color: chartColors().muted,
                             maxTicksLimit: 8
                         },
                         grid: {

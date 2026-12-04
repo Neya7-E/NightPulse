@@ -1,3 +1,4 @@
+import { chartColors, t, tone } from './chartTheme.js';
 import { cityState } from './pulsecore.js';
 
 let urbanChart = null;
@@ -6,25 +7,25 @@ export function updateAnalytics() {
 
     const metrics = [
         {
-            label: "Qualité de l'air",
+            label: t("Qualité de l'air"),
             value: cityState.airQuality,
             unit: "/100",
             color: "#34d399"
         },
         {
-            label: "Densité du trafic",
+            label: t("Densité du trafic"),
             value: cityState.traffic,
             unit: "%",
             color: "#29ff98"
         },
         {
-            label: "Efficacité énergétique",
+            label: t("Efficacité énergétique"),
             value: cityState.efficiency,
             unit: "%",
             color: "#fbbf24"
         },
         {
-            label: "Humidité",
+            label: t("Humidité"),
             value: cityState.humidity,
             unit: "%",
             color: "#9cfacd"
@@ -79,23 +80,26 @@ function updateChart() {
                 labels: [],
                 datasets: [
                     {
-                        label: "Qualité de l'air",
+                        label: t("Qualité de l'air"),
                         data: [],
-                        borderColor: "#34d399",
+                        baseColor: "#34d399",
+                        borderColor: tone("#34d399"),
                         tension: 0.4,
                         pointRadius: 2
                     },
                     {
-                        label: "Trafic",
+                        label: t("Trafic"),
                         data: [],
-                        borderColor: "#29ff98",
+                        baseColor: "#29ff98",
+                        borderColor: tone("#29ff98"),
                         tension: 0.4,
                         pointRadius: 2
                     },
                     {
-                        label: "Efficacité",
+                        label: t("Efficacité"),
                         data: [],
-                        borderColor: "#fbbf24",
+                        baseColor: "#fbbf24",
+                        borderColor: tone("#fbbf24"),
                         tension: 0.4,
                         pointRadius: 2
                     }
@@ -110,7 +114,7 @@ function updateChart() {
                 plugins: {
                     legend: {
                         labels: {
-                            color: "#dce6f2"
+                            color: chartColors().text
                         }
                     }
                 },
@@ -120,16 +124,16 @@ function updateChart() {
                         min: 0,
                         max: 100,
                         ticks: {
-                            color: "#a2ada8"
+                            color: chartColors().muted
                         },
                         grid: {
-                            color: "#2d4239"
+                            color: chartColors().grid
                         }
                     },
 
                     x: {
                         ticks: {
-                            color: "#a2ada8",
+                            color: chartColors().muted,
                             maxTicksLimit: 6
                         },
                         grid: {

@@ -136,3 +136,4 @@ body>*:not(#print-report){display:none!important}
 .rp-table tr.crit td:first-child{color:#c0392b;font-weight:700}
 .rp-foot{margin-top:16px;padding-top:8px;border-top:1px solid #d9e3de;color:#667;font-size:9pt}
 }
+.alert-toast-icon{font:800 16px/1 Inter,Arial,sans-serif}

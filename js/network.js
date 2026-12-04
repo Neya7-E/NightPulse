@@ -10,7 +10,7 @@ const labels = {
     trafficDensity: ["Trafic", "%"],
     averageSpeed: ["Vitesse", "km/h"],
 
-    consumption: ["Consommation", ""],
+    consumption: ["Consommation", "kW"],
     efficiency: ["Efficacité", "%"],
     streetlights: ["Lampadaires", ""],
 
@@ -51,42 +51,49 @@ export function updateNetwork() {
 
     const search = document
         .getElementById("network-search")
-        .value.toLowerCase();
+        .value.trim().toLowerCase();
 
-    const filter = document
-        .getElementById("network-filter").value;
+    const alertIds = new Set(
+        cityState.alerts.map(alert => alert.deviceId)
+    );
 
-    const status = document
-        .getElementById("network-status").value;
+    const matchesChip = (device, chip) =>
+        chip === "all" ||
+        (chip === "alert" && alertIds.has(device.id)) ||
+        (chip === "offline" && device.status !== "online") ||
+        device.type === chip;
 
-    const filtered = devices.filter(device => {
+    const matchesSearch = device =>
+        !search ||
+        (device.name + " " + device.id + " " + device.location)
+            .toLowerCase().includes(search);
 
-        const matchesSearch = (
-            device.name + " " +
-            device.id + " " +
-            device.location
-        ).toLowerCase().includes(search);
+    // Compteurs sur chaque filtre (selon la recherche en cours)
+    document.querySelectorAll("#network-type-chips button")
+        .forEach(button => {
+            const count = devices.filter(device =>
+                matchesSearch(device) &&
+                matchesChip(device, button.dataset.type)
+            ).length;
+            button.querySelector("b").textContent = count;
+            button.classList.toggle("empty", count === 0);
+        });
 
-        const matchesType =
-            filter === "all" ||
-            device.type === filter;
+    const filtered = devices.filter(device =>
+        matchesSearch(device) && matchesChip(device, activeChip)
+    );
 
-        const matchesStatus =
-            status === "all" ||
-            device.status === status;
-
-        return matchesSearch &&
-               matchesType &&
-               matchesStatus;
-
-    });
+    document.getElementById("network-result").textContent =
+        filtered.length === devices.length
+            ? `${devices.length} capteurs`
+            : `${filtered.length} capteur${filtered.length > 1 ? "s" : ""} sur ${devices.length}`;
 
     const grid = document.getElementById("network-grid");
 
     if (!filtered.length) {
 
         grid.innerHTML =
-            "<p>Aucun capteur trouvé.</p>";
+            '<p class="network-empty">Aucun capteur ne correspond à cette recherche.</p>';
 
         return;
     }
@@ -186,8 +193,7 @@ const alertClass = alerts.some(
                 <button class="threshold-btn"
                     data-device="${device.id}">
                     Simuler un dépassement
-                
-
+                </button>
             </article>
 
         `;
@@ -196,14 +202,29 @@ const alertClass = alerts.some(
 
 }
 
+let activeChip = "all";
+
 document.getElementById("network-search")
     .addEventListener("input", updateNetwork);
 
-document.getElementById("network-filter")
-    .addEventListener("change", updateNetwork);
+document.querySelectorAll("#network-type-chips button")
+    .forEach(button => button.addEventListener("click", () => {
+        activeChip = button.dataset.type;
+        document.querySelectorAll("#network-type-chips button")
+            .forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+        updateNetwork();
+    }));
 
-document.getElementById("network-status")
-    .addEventListener("change", updateNetwork);
+// Raccourci clavier « / » pour chercher un capteur
+document.addEventListener("keydown", event => {
+    const search = document.getElementById("network-search");
+    if (event.key === "/" && search.offsetParent &&
+        !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) {
+        event.preventDefault();
+        search.focus();
+    }
+});
+
 document.getElementById("network-grid")
     .addEventListener("click", event => {
 
