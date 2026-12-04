@@ -220,8 +220,9 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
 
 // Thème, comme sur un téléphone :
 // « Automatique » suit l'heure (clair 7 h – 19 h, sombre la nuit).
-// Choisir Clair ou Sombre, ou toucher le bouton de l'en-tête, désactive l'automatique.
+// Le bouton de l'en-tête passe en boucle : Automatique → Clair → Sombre.
 const THEME_KEY = "civora-theme";
+const THEME_ORDER = ["auto", "light", "dark"];
 const DAY_START = 7;
 const DAY_END = 19;
 const themeToggle = document.querySelector(".theme-toggle");
@@ -249,7 +250,7 @@ function syncThemeUI() {
     const pref = getThemePref();
     const shown = document.documentElement.dataset.theme === "light" ? "light" : "dark";
     if (themeToggle) {
-        themeToggle.dataset.pref = shown;
+        themeToggle.dataset.pref = pref;
         themeToggle.classList.toggle("is-auto", pref === "auto");
         const label = pref === "auto"
             ? "Thème : automatique (selon l'heure)"
@@ -283,10 +284,10 @@ function setThemePref(pref) {
     applyTheme(true);
 }
 
-// Bouton de l'en-tête : bascule clair / sombre (désactive l'automatique)
+// Bouton de l'en-tête : trois choix en boucle (Automatique → Clair → Sombre)
 themeToggle?.addEventListener("click", () => {
-    const shown = document.documentElement.dataset.theme === "light" ? "light" : "dark";
-    setThemePref(shown === "light" ? "dark" : "light");
+    const next = THEME_ORDER[(THEME_ORDER.indexOf(getThemePref()) + 1) % THEME_ORDER.length];
+    setThemePref(next);
 });
 
 // Paramètres : cartes Clair / Sombre

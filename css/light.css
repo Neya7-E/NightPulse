@@ -18,6 +18,7 @@ html[data-theme="light"] .logo-day{display:block!important}
 .theme-toggle:hover{background:#173c2d}
 .theme-toggle:active{transform:scale(.94)}
 .theme-toggle svg{display:none}
+.theme-toggle[data-pref="auto"] .ic-auto,
 .theme-toggle[data-pref="light"] .ic-sun,
 .theme-toggle[data-pref="dark"] .ic-moon{display:block}
 .theme-toggle{position:relative}
