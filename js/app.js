@@ -105,9 +105,37 @@ const allSections = [
     )
 ];
 
-function openNightPulsePage(page) {
+// Adresse propre de chaque page (ex. mydil.duckdns.org/reseau)
+const pagePaths = {
+    dashboard: "/",
+    city: "/jumeau-numerique",
+    network: "/reseau",
+    simulator: "/simulateur",
+    analytics: "/analyse",
+    guardian: "/securite",
+    history: "/historique",
+    settings: "/parametres"
+};
+
+function pageFromLocation() {
+    const path = location.pathname.replace(/\/+$/, "") || "/";
+    const fromPath = Object.keys(pagePaths).find(key => pagePaths[key] === path);
+    const fromHash = location.hash.slice(1);
+    return fromPath || (pageSections[fromHash] ? fromHash : "dashboard");
+}
+
+function openNightPulsePage(page, { push = true } = {}) {
 
     if (!pageSections[page]) return;
+
+    // Adresse et titre de l'onglet
+    if (push && location.protocol.startsWith("http") && location.pathname !== pagePaths[page]) {
+        history.pushState({ page }, "", pagePaths[page] + location.search);
+    }
+    const tr = window.civoraT || (text => text);
+    document.title = page === "dashboard"
+        ? tr("Civora | La ville qui pense")
+        : `${tr(pageInfo[page].title)} | Civora`;
 
     // Masquer les sections
 
@@ -175,9 +203,13 @@ navigationButtons.forEach(button => {
 
 });
 
-// Page initiale
+// Page initiale (selon l'adresse) et boutons Précédent / Suivant du navigateur
 
-openNightPulsePage("dashboard");
+window.openNightPulsePage = openNightPulsePage;
+openNightPulsePage(pageFromLocation(), { push: false });
+window.addEventListener("popstate", () =>
+    openNightPulsePage(pageFromLocation(), { push: false })
+);
 
 // Menu latéral sur téléphone
 const menuToggle = document.querySelector(".menu-toggle");
